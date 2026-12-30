@@ -122,14 +122,14 @@
     "ts": "2026-12-30T11:55:43+09:00",
     "level": "success",
     "who": "publisher",
-    "message": "배포 결과: dutch-pay-splitter → https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/ · 상태 ci_commit",
+    "message": "배포 결과: dutch-pay-splitter → https://070314jjj.github.io/ai-web-office/output/dutch-pay-splitter/ · 상태 ci_commit",
     "run_id": "run-20261230-115319"
   },
   {
     "ts": "2026-12-30T11:55:43+09:00",
     "level": "info",
     "who": "publisher",
-    "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
+    "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/output/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
     "run_id": "run-20261230-115319"
   }
 ]

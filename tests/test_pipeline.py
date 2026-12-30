@@ -303,6 +303,23 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(st["published"]), 1)
         self.assertTrue((store.output_dir / "char-counter" / "index.html").exists())
 
+    def test_ci_publish_urls_include_output_prefix(self):
+        """GitHub Pages(docs/) 배포 모드에서는 공개 URL 앞에 output/ 이 붙어야 합니다."""
+        from pipeline import publisher as publisher_mod
+        store, orch, cfg = make_env(self.tmp, {"deploy": {"github": {"pages_base_url": "https://example.github.io/demo"}}})
+        cand = store.candidates_dir / "char-counter"
+        cand.mkdir(parents=True, exist_ok=True)
+        (cand / "index.html").write_text(GOOD_HTML, encoding="utf-8")
+        entry = {"slug": "char-counter", "title": "글자수 세기 프로", "description": "설명", "keywords": ["글자수"]}
+
+        deploy = publisher_mod.publish(store, entry, cfg, ci_mode=True)
+        self.assertEqual(deploy["site_url"], "https://example.github.io/demo/output/char-counter/")
+        self.assertEqual(deploy["sitemap_url"], "https://example.github.io/demo/output/sitemap.xml")
+        self.assertIn("/demo/output/char-counter/", (store.output_dir / "char-counter" / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("/demo/output/char-counter/sitemap.xml", (store.output_dir / "char-counter" / "robots.txt").read_text(encoding="utf-8"))
+        self.assertIn("/demo/output/char-counter/", (store.output_dir / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("/demo/output/sitemap.xml", (store.output_dir / "robots.txt").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

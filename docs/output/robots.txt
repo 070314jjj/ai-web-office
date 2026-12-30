@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://070314jjj.github.io/ai-web-office/sitemap.xml
+Sitemap: https://070314jjj.github.io/ai-web-office/output/sitemap.xml

@@ -48,7 +48,7 @@
       "created_at": "2026-12-30T11:53:34+09:00"
     },
     "slug": "dutch-pay-splitter",
-    "message": "'회식 더치페이 계산기' 배포 완료 — GitHub Actions가 커밋·푸시합니다. https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
+    "message": "'회식 더치페이 계산기' 배포 완료 — GitHub Actions가 커밋·푸시합니다. https://070314jjj.github.io/ai-web-office/output/dutch-pay-splitter/",
     "error": null,
     "substage": null
   },
@@ -89,7 +89,7 @@
       "short": "배포",
       "status": "done",
       "short_label": "배포 완료!",
-      "message": "'회식 더치페이 계산기' 배포 완료 — GitHub Actions가 커밋·푸시합니다. https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
+      "message": "'회식 더치페이 계산기' 배포 완료 — GitHub Actions가 커밋·푸시합니다. https://070314jjj.github.io/ai-web-office/output/dutch-pay-splitter/",
       "id": "publisher",
       "updated_at": "2026-12-30T11:55:43+09:00"
     }
@@ -713,15 +713,15 @@
         ],
         "at": "2026-12-30T11:55:43+09:00",
         "pages_base_url": "https://070314jjj.github.io/ai-web-office",
-        "site_url": "https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
-        "sitemap_url": "https://070314jjj.github.io/ai-web-office/sitemap.xml",
+        "site_url": "https://070314jjj.github.io/ai-web-office/output/dutch-pay-splitter/",
+        "sitemap_url": "https://070314jjj.github.io/ai-web-office/output/sitemap.xml",
         "indexnow": {
           "status": "skipped",
           "message": "IndexNow 키가 설정되지 않았습니다(선택 사항)."
         },
         "guidance": {
-          "site_url": "https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
-          "sitemap_url": "https://070314jjj.github.io/ai-web-office/sitemap.xml",
+          "site_url": "https://070314jjj.github.io/ai-web-office/output/dutch-pay-splitter/",
+          "sitemap_url": "https://070314jjj.github.io/ai-web-office/output/sitemap.xml",
           "search_console_url": "https://search.google.com/search-console/sitemaps",
           "notes": [
             "Google Search Console > Sitemaps 에 위 sitemap URL을 제출하세요 (사이트맵 제출은 1회만 하면 됩니다).",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/sitemap.xml
+Sitemap: https://070314jjj.github.io/ai-web-office/output/dutch-pay-splitter/sitemap.xml

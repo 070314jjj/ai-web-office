@@ -23,7 +23,38 @@ def _today() -> str:
     return now_kst().strftime("%Y-%m-%d")
 
 
-def _write_site_files(store, entry: dict, cfg: dict, base: str) -> Path:
+def _public_prefix(ci_mode: bool) -> str:
+    """공개 URL 앞에 붙는 경로.
+
+    GitHub Actions(CI) 모드에서는 GitHub Pages 가 docs/ 를 루트로 서빙하므로
+    완성 사이트는 docs/output/{slug}/ 에 놓입니다 → URL 앞에 'output/' 이 붙습니다.
+    로컬 푸시 모드에서는 output/ 폴더 자체가 저장소 루트라 접두사가 없습니다.
+    """
+    return "output/" if ci_mode else ""
+
+
+def _site_urls(base: str, prefix: str, slug: str) -> tuple[str, str]:
+    """(사이트 주소, 사이트맵 주소) — base 가 없으면 상대 경로."""
+    if base:
+        return f"{base}/{prefix}{slug}/", f"{base}/{prefix}{slug}/sitemap.xml"
+    return f"/{prefix}{slug}/", f"/{prefix}{slug}/sitemap.xml"
+
+
+def _write_site_seo_files(dest: Path, site_url: str, sitemap_url: str) -> None:
+    """사이트 폴더 안의 robots.txt 와 사이트별 sitemap.xml 을 씁니다."""
+    robots = "User-agent: *\nAllow: /\n\nSitemap: " + sitemap_url + "\n"
+    (dest / "robots.txt").write_text(robots, encoding="utf-8")
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url>\n    <loc>{saxutils.escape(site_url)}</loc>\n    <lastmod>{_today()}</lastmod>\n"
+        "    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
+        "</urlset>\n"
+    )
+    (dest / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+
+def _write_site_files(store, entry: dict, cfg: dict, base: str, prefix: str = "") -> Path:
     slug = entry["slug"]
     title = entry.get("title") or slug
     desc = entry.get("description") or f"{title} — 브라우저에서 바로 쓰는 무료 웹툴"
@@ -45,30 +76,23 @@ def _write_site_files(store, entry: dict, cfg: dict, base: str) -> Path:
     }
     (dest / "site.json").write_text(json.dumps(site_meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    site_url = f"{base}/{slug}/" if base else f"/{slug}/"
-    sitemap_url = f"{base}/{slug}/sitemap.xml" if base else f"/{slug}/sitemap.xml"
-    robots = "User-agent: *\nAllow: /\n\nSitemap: " + sitemap_url + "\n"
-    (dest / "robots.txt").write_text(robots, encoding="utf-8")
-    sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url>\n    <loc>{saxutils.escape(site_url)}</loc>\n    <lastmod>{_today()}</lastmod>\n"
-        "    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
-        "</urlset>\n"
-    )
-    (dest / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    site_url, sitemap_url = _site_urls(base, prefix, slug)
+    _write_site_seo_files(dest, site_url, sitemap_url)
     return dest
 
 
-def _regenerate_root_files(store, cfg: dict, base: str) -> None:
-    """output/ 루트의 robots.txt 와 전체 사이트 sitemap.xml 를 다시 만듭니다."""
+def _regenerate_root_files(store, cfg: dict, base: str, prefix: str = "") -> None:
+    """output/ 루트의 robots.txt · 전체 sitemap.xml 을 다시 만들고,
+    이미 배포된 사이트 폴더의 robots.txt · sitemap.xml 주소도 현재 prefix 로 맞춥니다."""
     out = store.output_dir
     urls = []
     if base:
         urls.append(f"{base}/")
     for child in sorted(out.iterdir()):
         if child.is_dir() and (child / "index.html").exists():
-            urls.append(f"{base}/{child.name}/" if base else f"/{child.name}/")
+            site_url, sitemap_url = _site_urls(base, prefix, child.name)
+            urls.append(site_url)
+            _write_site_seo_files(child, site_url, sitemap_url)
 
     root_sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -83,7 +107,7 @@ def _regenerate_root_files(store, cfg: dict, base: str) -> None:
 
     lines = ["User-agent: *", "Allow: /", ""]
     if base:
-        lines.append(f"Sitemap: {base}/sitemap.xml")
+        lines.append(f"Sitemap: {base}/{prefix}sitemap.xml")
     (out / "robots.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -172,7 +196,7 @@ def _git_deploy(store, cfg: dict, slug: str, title: str) -> dict:
     }
 
 
-def _indexnow(store, cfg: dict, base: str, slug: str) -> dict:
+def _indexnow(store, cfg: dict, base: str, slug: str, prefix: str = "") -> dict:
     key = (cfg.get("deploy", {}).get("indexnow_key") or "").strip()
     if not key:
         return {"status": "skipped", "message": "IndexNow 키가 설정되지 않았습니다(선택 사항)."}
@@ -186,8 +210,8 @@ def _indexnow(store, cfg: dict, base: str, slug: str) -> dict:
         pass
 
     host = urllib.parse.urlparse(base).netloc
-    key_location = f"{base}/{key}.txt"
-    urls = [f"{base}/{slug}/", f"{base}/sitemap.xml"]
+    key_location = f"{base}/{prefix}{key}.txt"
+    urls = [f"{base}/{prefix}{slug}/", f"{base}/{prefix}sitemap.xml"]
     body = json.dumps({"host": host, "key": key, "keyLocation": key_location, "urlList": urls}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.indexnow.org/indexnow",
@@ -220,8 +244,9 @@ def publish(
         if log_fn:
             log_fn(level, msg)
 
-    _write_site_files(store, entry, cfg, base)
-    _regenerate_root_files(store, cfg, base)
+    prefix = _public_prefix(ci_mode)
+    _write_site_files(store, entry, cfg, base, prefix)
+    _regenerate_root_files(store, cfg, base, prefix)
     log("success", f"output/{slug}/ 폴더에 완성물 저장 · robots.txt · sitemap.xml 생성")
     log("info", "전체 사이트 지도(output/sitemap.xml · output/robots.txt) 갱신")
 
@@ -246,12 +271,12 @@ def publish(
         }
         log("info", "GitHub 자동 푸시 꺼짐 — 로컬 output/ 저장만 완료")
 
-    indexnow = _indexnow(store, cfg, base, slug) if not ci_mode or base else {"status": "skipped", "message": "pages_base_url 미설정"}
+    indexnow = _indexnow(store, cfg, base, slug, prefix) if not ci_mode or base else {"status": "skipped", "message": "pages_base_url 미설정"}
     if indexnow.get("status") not in ("skipped", None):
         log("success" if indexnow.get("status") == "submitted" else "warn", indexnow.get("message", "IndexNow"))
 
-    site_url = f"{base}/{slug}/" if base else f"output/{slug}/"
-    sitemap_url = f"{base}/sitemap.xml" if base else "output/sitemap.xml"
+    site_url = f"{base}/{prefix}{slug}/" if base else f"output/{slug}/"
+    sitemap_url = f"{base}/{prefix}sitemap.xml" if base else "output/sitemap.xml"
     guidance = {
         "site_url": site_url,
         "sitemap_url": sitemap_url,

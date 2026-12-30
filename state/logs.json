@@ -131,5 +131,145 @@
     "who": "publisher",
     "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/output/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
     "run_id": "run-20261230-115319"
+  },
+  {
+    "ts": "2026-12-30T12:11:38+09:00",
+    "level": "info",
+    "who": "system",
+    "message": "실행 시작 — GitHub Actions · 엔진 배정: 조사 Groq(openai/gpt-oss-120b) / 제작 Gemini(gemini-3.8-flash)",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:38+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "심층 시장조사 시작: 수집 → 중복 제거 → 후보 기획 → 점수 평가 → 최종 선정",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:38+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[수집] 구글 트렌드·자동완성·씨드 카테고리에서 키워드를 수집하는 중…",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:40+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[중복 제거] 이미 만든 주제(output/·history.json)와 겹치는 키워드를 걸러내는 중…",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:41+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[후보 기획] AI가 수집 키워드로 웹툴 기획안 5~7개를 만드는 중…",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:48+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[점수 평가] AI가 후보별로 수요·경쟁도·실용성·스팸 안전성을 100점 만점으로 채점하는 중…",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:51+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[최종 선정] 1위 '맞춤형 여행 체크리스트' 주제를 최종 확정하는 중…",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:52+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "리서치 리포트 저장: state/research_reports/20261230-121152-travel-checklist-maker.json (소요 13.9초)",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:52+09:00",
+    "level": "info",
+    "who": "system",
+    "message": "주간 생성 카운트 2/5 사용 (남은 3회 · 수동/CI 실행 포함)",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:52+09:00",
+    "level": "info",
+    "who": "builder",
+    "message": "제작 시작: '맞춤형 여행 체크리스트' (/travel-checklist-maker/) — 시도 1/4",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:11:52+09:00",
+    "level": "info",
+    "who": "builder",
+    "message": "엔진 호출 중… (무료 엔진 자동 라우팅)",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:52+09:00",
+    "level": "warn",
+    "who": "builder",
+    "message": "Gemini 호출 실패 → 다음 무료 엔진으로 자동 폴백 (Gemini 응답이 240초 안에 오지 않았습니다.)",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:57+09:00",
+    "level": "success",
+    "who": "builder",
+    "message": "'맞춤형 여행 체크리스트' HTML 생성 완료 (시도 1 · groq:openai/gpt-oss-120b · 5,355자)",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:57+09:00",
+    "level": "info",
+    "who": "qa",
+    "message": "검수 시작 (시도 1/4) — 실제 브라우저로 콘솔 에러·버튼 동작·모바일 가로 스크롤·SEO 확인",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:59+09:00",
+    "level": "success",
+    "who": "qa",
+    "message": "검수 통과 ✅ — 점수 100점 · 시도 1회 · 모드 playwright",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:59+09:00",
+    "level": "info",
+    "who": "publisher",
+    "message": "자동 배포 모드 ON — 결재 대기 없이 바로 배포합니다",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:59+09:00",
+    "level": "success",
+    "who": "publisher",
+    "message": "output/travel-checklist-maker/ 폴더에 완성물 저장 · robots.txt · sitemap.xml 생성",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:59+09:00",
+    "level": "info",
+    "who": "publisher",
+    "message": "전체 사이트 지도(output/sitemap.xml · output/robots.txt) 갱신",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:59+09:00",
+    "level": "success",
+    "who": "publisher",
+    "message": "배포 결과: travel-checklist-maker → https://070314jjj.github.io/ai-web-office/output/travel-checklist-maker/ · 상태 ci_commit",
+    "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-30T12:15:59+09:00",
+    "level": "info",
+    "who": "publisher",
+    "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/output/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
+    "run_id": "run-20261230-121138"
   }
 ]

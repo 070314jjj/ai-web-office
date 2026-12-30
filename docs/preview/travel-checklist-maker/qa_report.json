@@ -19,13 +19,13 @@
       "id": "title",
       "name": "title 태그",
       "passed": true,
-      "detail": "'회식 더치페이 계산기 - 인당 정산 금액 깔끔 계산' (28자, 기준 8~70자)"
+      "detail": "'맞춤형 여행 체크리스트 - 여행 준비 자동 생성기' (27자, 기준 8~70자)"
     },
     {
       "id": "meta_description",
       "name": "meta description",
       "passed": true,
-      "detail": "84자 (기준 40~170자)"
+      "detail": "75자 (기준 40~170자)"
     },
     {
       "id": "viewport",
@@ -37,7 +37,7 @@
       "id": "controls",
       "name": "조작 요소(버튼/입력) 존재",
       "passed": true,
-      "detail": "버튼 6개 · 입력 4개"
+      "detail": "버튼 1개 · 입력 6개"
     },
     {
       "id": "inline_assets",
@@ -49,13 +49,13 @@
       "id": "h1",
       "name": "h1 제목 표시",
       "passed": true,
-      "detail": "'회식 더치페이 계산기'"
+      "detail": "'맞춤형 여행 체크리스트'"
     },
     {
       "id": "content",
       "name": "본문 내용 충분",
       "passed": true,
-      "detail": "본문 글자 558자 (기준 120자 이상)"
+      "detail": "본문 글자 374자 (기준 120자 이상)"
     },
     {
       "id": "console_errors",
@@ -73,7 +73,7 @@
       "id": "interaction",
       "name": "버튼/입력 실제 동작",
       "passed": true,
-      "detail": "버튼 5개 테스트 → 4개에서 화면 변화 확인"
+      "detail": "버튼 1개 테스트 → 1개에서 화면 변화 확인"
     },
     {
       "id": "responsive_layout",
@@ -86,20 +86,20 @@
   "console_errors": [],
   "page_errors": [],
   "metrics": {
-    "title": "회식 더치페이 계산기 - 인당 정산 금액 깔끔 계산",
-    "title_len": 28,
-    "description_len": 84,
-    "buttons": 6,
-    "inputs": 4,
-    "text_len": 558,
+    "title": "맞춤형 여행 체크리스트 - 여행 준비 자동 생성기",
+    "title_len": 27,
+    "description_len": 75,
+    "buttons": 1,
+    "inputs": 6,
+    "text_len": 374,
     "desktop": {
       "vw": 1280,
       "sw": 1280,
       "offenders": []
     },
-    "buttons_found": 6,
-    "buttons_tested": 5,
-    "buttons_changed": 4,
+    "buttons_found": 1,
+    "buttons_tested": 1,
+    "buttons_changed": 1,
     "click_errors": [],
     "mobile": {
       "vw": 390,
@@ -109,11 +109,13 @@
     "mobile_viewport": "390x844",
     "overflow_offenders": []
   },
-  "tested_at": "2026-12-30T11:55:43+09:00",
+  "tested_at": "2026-12-30T12:15:59+09:00",
   "attempt": 1,
   "engine": {
-    "engine": "gemini",
-    "model": "gemini-3.8-flash",
-    "attempts": []
+    "engine": "groq",
+    "model": "openai/gpt-oss-120b",
+    "attempts": [
+      "Gemini/gemini-3.8-flash: Gemini 응답이 240초 안에 오지 않았습니다."
+    ]
   }
 }

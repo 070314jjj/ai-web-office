@@ -1,16 +1,21 @@
 {
   "week": "2026-W53",
-  "used": 1,
+  "used": 2,
   "max_per_week": 5,
-  "updated_at": "2026-12-30T11:53:34+09:00",
+  "updated_at": "2026-12-30T12:11:52+09:00",
   "history": [
     {
       "at": "2026-12-30T11:53:34+09:00",
       "week": "2026-W53",
       "note": "회식 더치페이 계산기 (dutch-pay-splitter)"
+    },
+    {
+      "at": "2026-12-30T12:11:52+09:00",
+      "week": "2026-W53",
+      "note": "맞춤형 여행 체크리스트 (travel-checklist-maker)"
     }
   ],
-  "remaining": 5,
+  "remaining": 4,
   "resets_at": "2027-01-04T00:00:00+09:00",
   "timezone": "Asia/Seoul"
 }

@@ -1,0 +1,153 @@
+{
+  "slug": "travel-checklist-maker",
+  "title": "맞춤형 여행 체크리스트",
+  "description": "여행 기간, 목적지, 활동 종류를 입력하면 필수 준비물 목록을 자동으로 구성해 주는 체크리스트 생성기입니다.",
+  "keywords": [
+    "여행 체크리스트",
+    "여행 준비물 리스트",
+    "여행 짐 체크",
+    "맞춤 여행 체크리스트",
+    "여행 준비물 자동 생성"
+  ],
+  "published_at": "2026-12-30T12:15:59+09:00",
+  "qa": {
+    "passed": true,
+    "score": 100,
+    "attempts": 1,
+    "mode": "playwright",
+    "checks": [
+      {
+        "id": "single_file",
+        "name": "단일 파일(외부 의존 없음)",
+        "passed": true,
+        "detail": "외부 리소스 없이 한 파일로 동작"
+      },
+      {
+        "id": "lang_doctype",
+        "name": "DOCTYPE + 한국어 lang",
+        "passed": true,
+        "detail": "doctype=OK, lang='ko'"
+      },
+      {
+        "id": "title",
+        "name": "title 태그",
+        "passed": true,
+        "detail": "'맞춤형 여행 체크리스트 - 여행 준비 자동 생성기' (27자, 기준 8~70자)"
+      },
+      {
+        "id": "meta_description",
+        "name": "meta description",
+        "passed": true,
+        "detail": "75자 (기준 40~170자)"
+      },
+      {
+        "id": "viewport",
+        "name": "모바일 viewport 메타",
+        "passed": true,
+        "detail": "width=device-width, initial-scale=1"
+      },
+      {
+        "id": "controls",
+        "name": "조작 요소(버튼/입력) 존재",
+        "passed": true,
+        "detail": "버튼 1개 · 입력 6개"
+      },
+      {
+        "id": "inline_assets",
+        "name": "인라인 CSS/JS 포함",
+        "passed": true,
+        "detail": "<style> OK · <script> OK"
+      },
+      {
+        "id": "h1",
+        "name": "h1 제목 표시",
+        "passed": true,
+        "detail": "'맞춤형 여행 체크리스트'"
+      },
+      {
+        "id": "content",
+        "name": "본문 내용 충분",
+        "passed": true,
+        "detail": "본문 글자 374자 (기준 120자 이상)"
+      },
+      {
+        "id": "console_errors",
+        "name": "콘솔 에러 0건",
+        "passed": true,
+        "detail": "콘솔 에러 없음"
+      },
+      {
+        "id": "page_errors",
+        "name": "JS 예외 0건",
+        "passed": true,
+        "detail": "JS 예외 없음"
+      },
+      {
+        "id": "interaction",
+        "name": "버튼/입력 실제 동작",
+        "passed": true,
+        "detail": "버튼 1개 테스트 → 1개에서 화면 변화 확인"
+      },
+      {
+        "id": "responsive_layout",
+        "name": "가로 스크롤 없음 (데스크톱·모바일)",
+        "passed": true,
+        "detail": "데스크톱 1280px · 모바일 390px 모두 화면 폭 안에 들어옴"
+      }
+    ],
+    "metrics": {
+      "title": "맞춤형 여행 체크리스트 - 여행 준비 자동 생성기",
+      "title_len": 27,
+      "description_len": 75,
+      "buttons": 1,
+      "inputs": 6,
+      "text_len": 374,
+      "desktop": {
+        "vw": 1280,
+        "sw": 1280,
+        "offenders": []
+      },
+      "buttons_found": 1,
+      "buttons_tested": 1,
+      "buttons_changed": 1,
+      "click_errors": [],
+      "mobile": {
+        "vw": 390,
+        "sw": 390,
+        "offenders": []
+      },
+      "mobile_viewport": "390x844",
+      "overflow_offenders": []
+    },
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "score": 100,
+        "mode": "playwright",
+        "failed": []
+      }
+    ]
+  },
+  "topic": {
+    "title": "맞춤형 여행 체크리스트",
+    "slug": "travel-checklist-maker",
+    "category": "체크리스트",
+    "why": "Travel‑checklist maker scores highest (75) due to solid search demand for travel preparation, moderate competition allowing differentiation, high repeat‑use utility, and safe, functional content.",
+    "score": 75,
+    "keywords": [
+      "여행 체크리스트",
+      "여행 준비물 리스트",
+      "여행 짐 체크",
+      "맞춤 여행 체크리스트",
+      "여행 준비물 자동 생성"
+    ],
+    "features": [
+      "여행 일수 입력",
+      "목적지 종류 선택",
+      "활동 카테고리 선택",
+      "자동 항목 추가",
+      "체크박스 토글 및 리스트 저장(로컬)"
+    ]
+  }
+}

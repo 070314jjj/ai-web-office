@@ -60,7 +60,7 @@
       "indexnow_configured": false
     },
     "playwright_available": true,
-    "generated_at": "2026-12-30T11:55:43+09:00"
+    "generated_at": "2026-12-30T12:15:59+09:00"
   },
   "schedule": {
     "enabled": true,
@@ -81,9 +81,9 @@
   },
   "quota": {
     "week": "2026-W53",
-    "used": 1,
+    "used": 2,
     "max": 5,
-    "remaining": 4,
+    "remaining": 3,
     "resets_at": "2027-01-04T00:00:00+09:00",
     "timezone": "Asia/Seoul",
     "history": [
@@ -91,8 +91,13 @@
         "at": "2026-12-30T11:53:34+09:00",
         "week": "2026-W53",
         "note": "회식 더치페이 계산기 (dutch-pay-splitter)"
+      },
+      {
+        "at": "2026-12-30T12:11:52+09:00",
+        "week": "2026-W53",
+        "note": "맞춤형 여행 체크리스트 (travel-checklist-maker)"
       }
     ]
   },
-  "synced_at": "2026-12-30T11:55:43+09:00"
+  "synced_at": "2026-12-30T12:15:59+09:00"
 }

@@ -1,45 +1,45 @@
 {
   "config": {
     "company_name": "한솔 웹스튜디오",
-    "api_key_configured": false,
+    "api_key_configured": true,
     "llm": {
       "keys_configured": {
-        "gemini": false,
-        "groq": false
+        "gemini": true,
+        "groq": true
       },
-      "any_key_configured": false,
+      "any_key_configured": true,
       "roles": {
         "researcher": {
-          "engine": null,
-          "engine_label": "키 없음",
-          "model": null,
+          "engine": "groq",
+          "engine_label": "Groq",
+          "model": "openai/gpt-oss-120b",
           "order": [
             "groq",
             "gemini"
           ]
         },
         "builder": {
-          "engine": null,
-          "engine_label": "키 없음",
-          "model": null,
+          "engine": "gemini",
+          "engine_label": "Gemini",
+          "model": "gemini-3.8-flash",
           "order": [
             "gemini",
             "groq"
           ]
         },
         "qa": {
-          "engine": null,
-          "engine_label": "키 없음",
-          "model": null,
+          "engine": "groq",
+          "engine_label": "Groq",
+          "model": "openai/gpt-oss-120b",
           "order": [
             "groq",
             "gemini"
           ]
         },
         "publisher": {
-          "engine": null,
-          "engine_label": "키 없음",
-          "model": null,
+          "engine": "gemini",
+          "engine_label": "Gemini",
+          "model": "gemini-3.8-flash",
           "order": [
             "gemini",
             "groq"
@@ -55,12 +55,12 @@
     "deploy": {
       "auto_deploy": false,
       "github_enabled": false,
-      "pages_base_url": "",
+      "pages_base_url": "https://070314jjj.github.io/ai-web-office/",
       "repo_dir_set": false,
       "indexnow_configured": false
     },
     "playwright_available": true,
-    "generated_at": "2026-12-30T11:41:15+09:00"
+    "generated_at": "2026-12-30T11:55:43+09:00"
   },
   "schedule": {
     "enabled": true,
@@ -81,12 +81,18 @@
   },
   "quota": {
     "week": "2026-W53",
-    "used": 0,
+    "used": 1,
     "max": 5,
-    "remaining": 5,
+    "remaining": 4,
     "resets_at": "2027-01-04T00:00:00+09:00",
     "timezone": "Asia/Seoul",
-    "history": []
+    "history": [
+      {
+        "at": "2026-12-30T11:53:34+09:00",
+        "week": "2026-W53",
+        "note": "회식 더치페이 계산기 (dutch-pay-splitter)"
+      }
+    ]
   },
-  "synced_at": "2026-12-30T11:41:15+09:00"
+  "synced_at": "2026-12-30T11:55:43+09:00"
 }

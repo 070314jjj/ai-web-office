@@ -1,21 +1,56 @@
 {
-  "updated_at": "2026-12-30T11:41:15+09:00",
+  "updated_at": "2026-12-30T11:55:43+09:00",
   "company_name": "한솔 웹스튜디오",
   "run": {
-    "id": null,
+    "id": "run-20261230-115319",
     "active": false,
-    "stage": "idle",
-    "stage_label": "대기 중",
-    "trigger": null,
-    "started_at": null,
-    "finished_at": null,
-    "attempt": 0,
+    "stage": "published",
+    "stage_label": "배포 완료(CI)",
+    "trigger": "ci",
+    "started_at": "2026-12-30T11:53:19+09:00",
+    "finished_at": "2026-12-30T11:55:43+09:00",
+    "attempt": 1,
     "max_retries": 3,
     "total_attempts": 4,
-    "topic": null,
-    "slug": null,
-    "message": "아직 실행 전입니다. 직원들이 휴게실에서 대기 중이에요.",
-    "error": null
+    "topic": {
+      "title": "회식 더치페이 계산기",
+      "slug": "dutch-pay-splitter",
+      "category": "계산기",
+      "tagline": "간편히 나눠, 부담 없는 회식",
+      "description": "총 금액, 인원수, 팁·세율을 입력하면 각 인원이 부담해야 할 금액을 자동으로 계산해 주어 회식 비용 정산을 간편하게 합니다.",
+      "keywords": [
+        "더치페이",
+        "회식 비용 정산",
+        "인당 금액 계산",
+        "더치페이 계산기",
+        "회식 계산"
+      ],
+      "features": [
+        "총 금액·인원 입력",
+        "팁·세율 비율 설정",
+        "개인별 금액 자동 계산",
+        "결과 복사 버튼"
+      ],
+      "design_notes": "따뜻한 파스텔 색상과 카드 형태 UI로 친근한 분위기를 연출합니다",
+      "sample_inputs": [
+        "150000",
+        "5",
+        "10%"
+      ],
+      "target_user": "회식·모임 비용을 공평하게 나누고 싶은 직장인·친구",
+      "problem": "복잡한 금액·인원·팁·세율을 손으로 계산해야 하는 불편함을 해소합니다",
+      "why": "‘더치페이 계산기’는 검색 수요가 가장 높고, 회식·모임마다 반복 사용되는 특성으로 재방문과 광고 수익이 강점이다. 경쟁이 다소 있지만 팁·세율 기능으로 차별화가 가능해 전체 점수 72점으로 최고점에 올랐다.",
+      "risks": "유사한 계산기가 많이 존재해 UI·UX 차별화와 모바일 최적화가 필요하다.",
+      "score": 72,
+      "report_id": "20261230-115334",
+      "model": "groq:openai/gpt-oss-120b",
+      "engine": "groq",
+      "created_at": "2026-12-30T11:53:34+09:00"
+    },
+    "slug": "dutch-pay-splitter",
+    "message": "'회식 더치페이 계산기' 배포 완료 — GitHub Actions가 커밋·푸시합니다. https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
+    "error": null,
+    "substage": null
   },
   "employees": {
     "researcher": {
@@ -24,9 +59,9 @@
       "short": "조사",
       "status": "idle",
       "short_label": "휴식 중 · 대기",
-      "message": "대기 중 — 커피 한잔 ☕",
+      "message": "다음 주제를 기다리는 중 ☕",
       "id": "researcher",
-      "updated_at": "2026-12-30T11:41:15+09:00"
+      "updated_at": "2026-12-30T11:55:43+09:00"
     },
     "builder": {
       "name": "지윤",
@@ -34,9 +69,9 @@
       "short": "제작",
       "status": "idle",
       "short_label": "휴식 중 · 대기",
-      "message": "대기 중 — 커피 한잔 ☕",
+      "message": "다음 제작을 기다리는 중 ☕",
       "id": "builder",
-      "updated_at": "2026-12-30T11:41:15+09:00"
+      "updated_at": "2026-12-30T11:55:43+09:00"
     },
     "qa": {
       "name": "현우",
@@ -44,29 +79,798 @@
       "short": "검수",
       "status": "idle",
       "short_label": "휴식 중 · 대기",
-      "message": "대기 중 — 커피 한잔 ☕",
+      "message": "다음 검수를 기다리는 중 ☕",
       "id": "qa",
-      "updated_at": "2026-12-30T11:41:15+09:00"
+      "updated_at": "2026-12-30T11:55:43+09:00"
     },
     "publisher": {
       "name": "서연",
       "role": "배포·SEO",
       "short": "배포",
-      "status": "idle",
-      "short_label": "휴식 중 · 대기",
-      "message": "대기 중 — 커피 한잔 ☕",
+      "status": "done",
+      "short_label": "배포 완료!",
+      "message": "'회식 더치페이 계산기' 배포 완료 — GitHub Actions가 커밋·푸시합니다. https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
       "id": "publisher",
-      "updated_at": "2026-12-30T11:41:15+09:00"
+      "updated_at": "2026-12-30T11:55:43+09:00"
     }
   },
   "qa": {
-    "attempts": 0,
-    "passed": null,
-    "report": null,
-    "history": []
+    "attempts": 1,
+    "passed": true,
+    "report": {
+      "passed": true,
+      "score": 100,
+      "mode": "playwright",
+      "checks": [
+        {
+          "id": "single_file",
+          "name": "단일 파일(외부 의존 없음)",
+          "passed": true,
+          "detail": "외부 리소스 없이 한 파일로 동작"
+        },
+        {
+          "id": "lang_doctype",
+          "name": "DOCTYPE + 한국어 lang",
+          "passed": true,
+          "detail": "doctype=OK, lang='ko'"
+        },
+        {
+          "id": "title",
+          "name": "title 태그",
+          "passed": true,
+          "detail": "'회식 더치페이 계산기 - 인당 정산 금액 깔끔 계산' (28자, 기준 8~70자)"
+        },
+        {
+          "id": "meta_description",
+          "name": "meta description",
+          "passed": true,
+          "detail": "84자 (기준 40~170자)"
+        },
+        {
+          "id": "viewport",
+          "name": "모바일 viewport 메타",
+          "passed": true,
+          "detail": "width=device-width, initial-scale=1"
+        },
+        {
+          "id": "controls",
+          "name": "조작 요소(버튼/입력) 존재",
+          "passed": true,
+          "detail": "버튼 6개 · 입력 4개"
+        },
+        {
+          "id": "inline_assets",
+          "name": "인라인 CSS/JS 포함",
+          "passed": true,
+          "detail": "<style> OK · <script> OK"
+        },
+        {
+          "id": "h1",
+          "name": "h1 제목 표시",
+          "passed": true,
+          "detail": "'회식 더치페이 계산기'"
+        },
+        {
+          "id": "content",
+          "name": "본문 내용 충분",
+          "passed": true,
+          "detail": "본문 글자 558자 (기준 120자 이상)"
+        },
+        {
+          "id": "console_errors",
+          "name": "콘솔 에러 0건",
+          "passed": true,
+          "detail": "콘솔 에러 없음"
+        },
+        {
+          "id": "page_errors",
+          "name": "JS 예외 0건",
+          "passed": true,
+          "detail": "JS 예외 없음"
+        },
+        {
+          "id": "interaction",
+          "name": "버튼/입력 실제 동작",
+          "passed": true,
+          "detail": "버튼 5개 테스트 → 4개에서 화면 변화 확인"
+        },
+        {
+          "id": "responsive_layout",
+          "name": "가로 스크롤 없음 (데스크톱·모바일)",
+          "passed": true,
+          "detail": "데스크톱 1280px · 모바일 390px 모두 화면 폭 안에 들어옴"
+        }
+      ],
+      "failed": [],
+      "console_errors": [],
+      "page_errors": [],
+      "metrics": {
+        "title": "회식 더치페이 계산기 - 인당 정산 금액 깔끔 계산",
+        "title_len": 28,
+        "description_len": 84,
+        "buttons": 6,
+        "inputs": 4,
+        "text_len": 558,
+        "desktop": {
+          "vw": 1280,
+          "sw": 1280,
+          "offenders": []
+        },
+        "buttons_found": 6,
+        "buttons_tested": 5,
+        "buttons_changed": 4,
+        "click_errors": [],
+        "mobile": {
+          "vw": 390,
+          "sw": 390,
+          "offenders": []
+        },
+        "mobile_viewport": "390x844",
+        "overflow_offenders": []
+      },
+      "tested_at": "2026-12-30T11:55:43+09:00",
+      "attempt": 1,
+      "engine": {
+        "engine": "gemini",
+        "model": "gemini-3.8-flash",
+        "attempts": []
+      }
+    },
+    "history": [
+      {
+        "attempt": 1,
+        "passed": true,
+        "score": 100,
+        "mode": "playwright",
+        "failed": []
+      }
+    ]
   },
-  "research": null,
+  "research": {
+    "id": "20261230-115334",
+    "created_at": "2026-12-30T11:53:34+09:00",
+    "status": "selected",
+    "geo": "KR",
+    "steps": [
+      {
+        "key": "collect",
+        "label": "수집",
+        "started_at": "2026-12-30T11:53:20+09:00",
+        "summary": "구글 트렌드 10개 · 네이버 자동완성 114개 · 구글 자동완성 158개 · 원시 후보 80개",
+        "duration_ms": 2024
+      },
+      {
+        "key": "dedupe",
+        "label": "중복 제거",
+        "started_at": "2026-12-30T11:53:22+09:00",
+        "summary": "이미 만든 주제 0개 기준으로 중복 키워드 0개 제외 → 후보 키워드 40개",
+        "duration_ms": 0
+      },
+      {
+        "key": "plan",
+        "label": "후보 기획",
+        "started_at": "2026-12-30T11:53:22+09:00",
+        "summary": "기획안 6개 생성",
+        "duration_ms": 7313
+      },
+      {
+        "key": "score",
+        "label": "점수 평가",
+        "started_at": "2026-12-30T11:53:30+09:00",
+        "summary": "6개 채점 완료 — 1위 회식 더치페이 계산기 (72/100)",
+        "duration_ms": 3100
+      },
+      {
+        "key": "select",
+        "label": "최종 선정",
+        "started_at": "2026-12-30T11:53:33+09:00",
+        "summary": "선정: 회식 더치페이 계산기 (/dutch-pay-splitter/) · 72점",
+        "duration_ms": 0
+      }
+    ],
+    "total_duration_ms": 13946,
+    "sources": {
+      "google_trends": {
+        "ok": true,
+        "count": 10,
+        "top": [
+          {
+            "keyword": "교수신문",
+            "traffic": "200+"
+          },
+          {
+            "keyword": "엑소",
+            "traffic": "200+"
+          },
+          {
+            "keyword": "성과급",
+            "traffic": "1000+"
+          },
+          {
+            "keyword": "국민건강보험공단",
+            "traffic": "1000+"
+          },
+          {
+            "keyword": "무기",
+            "traffic": "500+"
+          },
+          {
+            "keyword": "하이닉스 배당금",
+            "traffic": "200+"
+          },
+          {
+            "keyword": "두나무",
+            "traffic": "100+"
+          },
+          {
+            "keyword": "제주대 총학생회 장",
+            "traffic": "500+"
+          },
+          {
+            "keyword": "블레이크 스넬",
+            "traffic": "200+"
+          },
+          {
+            "keyword": "오윤아",
+            "traffic": "500+"
+          }
+        ]
+      },
+      "naver_suggest": {
+        "ok": true,
+        "queries": 18,
+        "keywords": 114
+      },
+      "google_suggest": {
+        "ok": true,
+        "queries": 18,
+        "keywords": 158
+      },
+      "seed_categories": {
+        "ok": true,
+        "count": 5
+      }
+    },
+    "keywords_collected": 80,
+    "dedupe": {
+      "existing_topics": 0,
+      "removed_keywords": 0,
+      "removed_proposals": 0,
+      "remaining_keywords": 40
+    },
+    "keyword_pool": [
+      {
+        "keyword": "국민건강보험공단",
+        "sources": [
+          "google_trends"
+        ],
+        "score": 6
+      },
+      {
+        "keyword": "교수신문",
+        "sources": [
+          "google_trends"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "글자 뒤집기",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "날짜 계산",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "날짜 계산기",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "날짜 계산기 일수",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "디데이 뜻",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "로마 숫자",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "로마 숫자 3",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "로마 숫자 4",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "로마 숫자 기호",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      },
+      {
+        "keyword": "로마 숫자 표기",
+        "sources": [
+          "google",
+          "naver"
+        ],
+        "score": 5
+      }
+    ],
+    "proposals": [
+      {
+        "title": "회식 더치페이 계산기",
+        "slug": "dutch-pay-splitter",
+        "category": "계산기",
+        "target_user": "회식·모임 비용을 공평하게 나누고 싶은 직장인·친구",
+        "problem": "복잡한 금액·인원·팁·세율을 손으로 계산해야 하는 불편함을 해소합니다",
+        "tagline": "간편히 나눠, 부담 없는 회식",
+        "description": "총 금액, 인원수, 팁·세율을 입력하면 각 인원이 부담해야 할 금액을 자동으로 계산해 주어 회식 비용 정산을 간편하게 합니다.",
+        "search_keywords": [
+          "더치페이",
+          "회식 비용 정산",
+          "인당 금액 계산",
+          "더치페이 계산기",
+          "회식 계산"
+        ],
+        "features": [
+          "총 금액·인원 입력",
+          "팁·세율 비율 설정",
+          "개인별 금액 자동 계산",
+          "결과 복사 버튼"
+        ],
+        "design_notes": "따뜻한 파스텔 색상과 카드 형태 UI로 친근한 분위기를 연출합니다",
+        "sample_inputs": [
+          "150000",
+          "5",
+          "10%"
+        ],
+        "scores": {
+          "demand": 24,
+          "competition": 12,
+          "utility": 20,
+          "spam_safety": 16,
+          "total": 72
+        },
+        "strengths": "‘더치페이’ 관련 검색량이 꾸준히 높으며, 회식·모임마다 재사용 가능해 재방문률이 좋다. 팁·세율까지 고려한 계산기로 차별화 포인트가 있다.",
+        "risks": "유사한 계산기가 많이 존재해 UI·UX 차별화와 모바일 최적화가 필요하다.",
+        "reject_reason": "",
+        "selected": true
+      },
+      {
+        "title": "중요 일정 디데이 계산기",
+        "slug": "deadline-countdown",
+        "category": "일정·D-day",
+        "target_user": "시험·프로젝트 마감일을 관리하는 학생·직장인",
+        "problem": "남은 일수를 빠르게 파악하기 어려운 점을 개선합니다",
+        "tagline": "하루하루가 보인다",
+        "description": "선택한 목표 날짜까지 남은 일수와 주·월 단위 남은 시간을 한눈에 보여 주며, 브라우저 알림으로 중요한 일정을 놓치지 않게 도와줍니다.",
+        "search_keywords": [
+          "디데이 계산",
+          "남은 일수",
+          "일정 카운트다운",
+          "중요 일정 D-데이",
+          "날짜 차이 계산"
+        ],
+        "features": [
+          "목표 날짜 선택",
+          "남은 일수·주·월 표시",
+          "브라우저 알림 설정",
+          "URL 공유 복사",
+          "다중 일정 관리"
+        ],
+        "design_notes": "심플한 캘린더 UI와 모노크롬 색상으로 직관적인 날짜 계산 화면을 구성합니다",
+        "sample_inputs": [
+          "2025-03-01"
+        ],
+        "scores": {
+          "demand": 22,
+          "competition": 14,
+          "utility": 18,
+          "spam_safety": 17,
+          "total": 71
+        },
+        "strengths": "시험, 프로젝트 등 다양한 상황에 적용 가능한 D‑Day 계산기로 재방문 가능성이 높다. 다중 일정 관리와 알림 기능이 부가가치를 제공한다.",
+        "risks": "기존 위젯·앱과 기능이 겹치며, 차별화를 위한 디자인·UX 개선이 필요하다.",
+        "reject_reason": "총점이 1위보다 1점 낮아 탈락",
+        "selected": false
+      },
+      {
+        "title": "물 섭취량 맞춤 계산기",
+        "slug": "water-intake-calculator",
+        "category": "기타",
+        "target_user": "건강을 챙기고 물 섭취량을 관리하려는 일반인",
+        "problem": "체중·활동 수준에 맞는 물 섭취 권장량을 직접 계산하기 어려운 점을 해소합니다",
+        "tagline": "내 몸에 맞는 물 섭취량을 바로 알려줘",
+        "description": "체중과 활동 수준을 입력하면 개인에 맞는 하루 물 섭취 권장량을 계산하고, 목표량을 설정해 알림으로 꾸준히 관리할 수 있습니다.",
+        "search_keywords": [
+          "물 섭취량 계산",
+          "하루 물 마시기",
+          "수분 권장량",
+          "체중 물 섭취",
+          "물 마시기 목표"
+        ],
+        "features": [
+          "체중 입력",
+          "활동 수준 선택",
+          "권장 물 섭취량 자동 계산",
+          "목표량 알림 설정",
+          "결과 복사"
+        ],
+        "design_notes": "상쾌한 그린 컬러와 물방울 아이콘을 활용해 건강한 느낌을 강조한 UI입니다",
+        "sample_inputs": [
+          "70",
+          "보통"
+        ],
+        "scores": {
+          "demand": 21,
+          "competition": 12,
+          "utility": 19,
+          "spam_safety": 16,
+          "total": 68
+        },
+        "strengths": "건강 의식이 높아지는 추세에 맞춰 개인 맞춤 물 섭취량을 제공하고, 알림 기능으로 지속 사용을 유도한다.",
+        "risks": "다양한 건강 앱이 이미 유사 기능을 제공하고 있어 차별화가 필요하며, 검색 경쟁이 치열하다.",
+        "reject_reason": "총점이 1위보다 낮아 탈락",
+        "selected": false
+      },
+      {
+        "title": "수면 리듬 타이머",
+        "slug": "sleep-cycle-timer",
+        "category": "생활 유틸리티",
+        "target_user": "수면 패턴을 최적화하고 싶은 직장인·학생",
+        "problem": "90분 수면 사이클을 일일이 계산하고 알림을 맞추기 번거로운 점을 해결합니다",
+        "tagline": "90분 사이클, 자동 알림",
+        "description": "수면 목표 시간을 입력하면 90분 주기의 수면 사이클을 자동으로 타이머로 표시하고, 알림음으로 최적의 기상 시점을 알려줍니다.",
+        "search_keywords": [
+          "수면 타이머",
+          "수면 사이클",
+          "90분 수면 알림",
+          "수면 리듬 계산",
+          "수면 시간 관리"
+        ],
+        "features": [
+          "수면 목표시간 입력",
+          "90분 사이클 타이머",
+          "남은 시간 카운트다운",
+          "알림음 선택",
+          "로컬 기록 저장"
+        ],
+        "design_notes": "어두운 배경에 부드러운 파란 네온 포인트를 두어 밤에 사용하기 편안하게 디자인했습니다",
+        "sample_inputs": [
+          "7.5"
+        ],
+        "scores": {
+          "demand": 20,
+          "competition": 13,
+          "utility": 19,
+          "spam_safety": 16,
+          "total": 68
+        },
+        "strengths": "수면 사이클을 시각화해 매일 사용 가능한 유틸리티이며, 알림음 선택 등 사용자 맞춤 기능이 있다.",
+        "risks": "수면 관리 앱과 경쟁이 심하고, 브라우저 기반 타이머가 모바일 앱 대비 기능이 제한될 수 있다.",
+        "reject_reason": "총점이 1위보다 낮아 탈락",
+        "selected": false
+      },
+      {
+        "title": "제주도 여행 짐 체크리스트",
+        "slug": "jeju-trip-packing",
+        "category": "체크리스트",
+        "target_user": "제주도 여행을 앞두고 짐을 놓치지 않으려는 여행자",
+        "problem": "여행 준비물 확인이 번거롭고 빠뜨리기 쉬운 점을 해결합니다",
+        "tagline": "제주 가기 전, 체크만 하면 OK",
+        "description": "제주도 여행에 필요한 기본 아이템 템플릿을 제공하고, 사용자가 직접 추가·삭제하며 체크할 수 있어 짐을 놓치는 일을 예방합니다.",
+        "search_keywords": [
+          "제주 여행 체크리스트",
+          "여행 짐 체크",
+          "제주도 여행 준비",
+          "여행 준비물 리스트"
+        ],
+        "features": [
+          "기본 아이템 템플릿",
+          "아이템 추가·삭제",
+          "전체 선택·해제",
+          "진행률 바 표시",
+          "로컬 저장 자동 복원"
+        ],
+        "design_notes": "청량한 바다 색조와 카드 리스트 형태로 시각적으로 정리된 체크리스트를 제공합니다",
+        "sample_inputs": [],
+        "scores": {
+          "demand": 18,
+          "competition": 18,
+          "utility": 15,
+          "spam_safety": 15,
+          "total": 66
+        },
+        "strengths": "제주도 여행 시즌에 특화된 체크리스트로 틈새 검색 수요를 잡을 수 있다. 로컬 저장 기능이 사용자 만족도를 높인다.",
+        "risks": "계절성 수요가 한정돼 연중 지속적인 트래픽 확보가 어렵고, 다른 지역용 템플릿이 없으면 확장성이 제한된다.",
+        "reject_reason": "총점이 최고점보다 낮아 탈락",
+        "selected": false
+      },
+      {
+        "title": "글자 뒤집기 마법사",
+        "slug": "text-reverser",
+        "category": "변환기",
+        "target_user": "SNS에 재미있는 텍스트를 올리고 싶은 일반 사용자",
+        "problem": "문자열을 손으로 뒤집어야 하는 불편함을 해결합니다",
+        "tagline": "한 번에 뒤집어, 눈길을 사로잡는 텍스트",
+        "description": "입력한 텍스트를 실시간으로 뒤집어 주는 도구로, SNS 포스트나 메모에 재미있는 변형을 손쉽게 만들 수 있습니다.",
+        "search_keywords": [
+          "글자 뒤집기",
+          "텍스트 반전",
+          "문자열 뒤집기",
+          "문자 뒤집기 도구"
+        ],
+        "features": [
+          "실시간 문자열 반전",
+          "복사 버튼 제공",
+          "대/소문자 변환 옵션",
+          "문자열 길이 표시"
+        ],
+        "design_notes": "미니멀한 회색 배경에 중앙 입력창을 배치해 직관적인 사용성을 강조합니다",
+        "sample_inputs": [
+          "Hello World"
+        ],
+        "scores": {
+          "demand": 8,
+          "competition": 5,
+          "utility": 10,
+          "spam_safety": 12,
+          "total": 35
+        },
+        "strengths": "구현이 매우 간단하고 SNS에서 가볍게 활용될 수 있는 재미 요소가 있다.",
+        "risks": "검색 수요가 낮고 기존 무료 툴이 포화 상태이며, 콘텐츠가 얇아 SEO와 광고 수익이 제한적이다.",
+        "reject_reason": "총점이 가장 낮아 탈락",
+        "selected": false
+      }
+    ],
+    "winner_slug": "dutch-pay-splitter",
+    "winner_title": "회식 더치페이 계산기",
+    "winner_score": 72,
+    "selection_reason": "‘더치페이 계산기’는 검색 수요가 가장 높고, 회식·모임마다 반복 사용되는 특성으로 재방문과 광고 수익이 강점이다. 경쟁이 다소 있지만 팁·세율 기능으로 차별화가 가능해 전체 점수 72점으로 최고점에 올랐다.",
+    "models": {
+      "plan": "groq:openai/gpt-oss-120b",
+      "score": "groq:openai/gpt-oss-120b"
+    },
+    "engines": {
+      "plan": {
+        "engine": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempts": []
+      },
+      "score": {
+        "engine": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempts": []
+      }
+    },
+    "errors": [],
+    "report_path": "state/research_reports/20261230-115334-dutch-pay-splitter.json"
+  },
   "pending": [],
-  "published": [],
+  "published": [
+    {
+      "slug": "dutch-pay-splitter",
+      "title": "회식 더치페이 계산기",
+      "description": "총 금액, 인원수, 팁·세율을 입력하면 각 인원이 부담해야 할 금액을 자동으로 계산해 주어 회식 비용 정산을 간편하게 합니다.",
+      "keywords": [
+        "더치페이",
+        "회식 비용 정산",
+        "인당 금액 계산",
+        "더치페이 계산기",
+        "회식 계산"
+      ],
+      "category": "계산기",
+      "url": "output/dutch-pay-splitter/",
+      "preview_url": "preview/dutch-pay-splitter/",
+      "published_at": "2026-12-30T11:55:43+09:00",
+      "deploy": {
+        "status": "ci_commit",
+        "message": "GitHub Actions 워크플로가 output/·docs/·state/ 변경을 커밋·푸시해 GitHub Pages에 반영합니다.",
+        "steps": [
+          {
+            "name": "패키징(output/{slug}/ + robots.txt + sitemap.xml)",
+            "ok": true,
+            "detail": "output/dutch-pay-splitter/"
+          }
+        ],
+        "at": "2026-12-30T11:55:43+09:00",
+        "pages_base_url": "https://070314jjj.github.io/ai-web-office",
+        "site_url": "https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
+        "sitemap_url": "https://070314jjj.github.io/ai-web-office/sitemap.xml",
+        "indexnow": {
+          "status": "skipped",
+          "message": "IndexNow 키가 설정되지 않았습니다(선택 사항)."
+        },
+        "guidance": {
+          "site_url": "https://070314jjj.github.io/ai-web-office/dutch-pay-splitter/",
+          "sitemap_url": "https://070314jjj.github.io/ai-web-office/sitemap.xml",
+          "search_console_url": "https://search.google.com/search-console/sitemaps",
+          "notes": [
+            "Google Search Console > Sitemaps 에 위 sitemap URL을 제출하세요 (사이트맵 제출은 1회만 하면 됩니다).",
+            "IndexNow 키를 config.json deploy.indexnow_key 에 넣으면 Bing·Naver 등에 자동 제출됩니다.",
+            "색인(검색 노출)까지는 보통 며칠이 걸리고, 최종 반영은 검색엔진이 결정합니다."
+          ]
+        }
+      },
+      "topic": {
+        "title": "회식 더치페이 계산기",
+        "slug": "dutch-pay-splitter",
+        "category": "계산기",
+        "why": "‘더치페이 계산기’는 검색 수요가 가장 높고, 회식·모임마다 반복 사용되는 특성으로 재방문과 광고 수익이 강점이다. 경쟁이 다소 있지만 팁·세율 기능으로 차별화가 가능해 전체 점수 72점으로 최고점에 올랐다.",
+        "score": 72,
+        "keywords": [
+          "더치페이",
+          "회식 비용 정산",
+          "인당 금액 계산",
+          "더치페이 계산기",
+          "회식 계산"
+        ],
+        "features": [
+          "총 금액·인원 입력",
+          "팁·세율 비율 설정",
+          "개인별 금액 자동 계산",
+          "결과 복사 버튼"
+        ],
+        "description": "총 금액, 인원수, 팁·세율을 입력하면 각 인원이 부담해야 할 금액을 자동으로 계산해 주어 회식 비용 정산을 간편하게 합니다."
+      },
+      "qa": {
+        "passed": true,
+        "score": 100,
+        "attempts": 1,
+        "mode": "playwright",
+        "checks": [
+          {
+            "id": "single_file",
+            "name": "단일 파일(외부 의존 없음)",
+            "passed": true,
+            "detail": "외부 리소스 없이 한 파일로 동작"
+          },
+          {
+            "id": "lang_doctype",
+            "name": "DOCTYPE + 한국어 lang",
+            "passed": true,
+            "detail": "doctype=OK, lang='ko'"
+          },
+          {
+            "id": "title",
+            "name": "title 태그",
+            "passed": true,
+            "detail": "'회식 더치페이 계산기 - 인당 정산 금액 깔끔 계산' (28자, 기준 8~70자)"
+          },
+          {
+            "id": "meta_description",
+            "name": "meta description",
+            "passed": true,
+            "detail": "84자 (기준 40~170자)"
+          },
+          {
+            "id": "viewport",
+            "name": "모바일 viewport 메타",
+            "passed": true,
+            "detail": "width=device-width, initial-scale=1"
+          },
+          {
+            "id": "controls",
+            "name": "조작 요소(버튼/입력) 존재",
+            "passed": true,
+            "detail": "버튼 6개 · 입력 4개"
+          },
+          {
+            "id": "inline_assets",
+            "name": "인라인 CSS/JS 포함",
+            "passed": true,
+            "detail": "<style> OK · <script> OK"
+          },
+          {
+            "id": "h1",
+            "name": "h1 제목 표시",
+            "passed": true,
+            "detail": "'회식 더치페이 계산기'"
+          },
+          {
+            "id": "content",
+            "name": "본문 내용 충분",
+            "passed": true,
+            "detail": "본문 글자 558자 (기준 120자 이상)"
+          },
+          {
+            "id": "console_errors",
+            "name": "콘솔 에러 0건",
+            "passed": true,
+            "detail": "콘솔 에러 없음"
+          },
+          {
+            "id": "page_errors",
+            "name": "JS 예외 0건",
+            "passed": true,
+            "detail": "JS 예외 없음"
+          },
+          {
+            "id": "interaction",
+            "name": "버튼/입력 실제 동작",
+            "passed": true,
+            "detail": "버튼 5개 테스트 → 4개에서 화면 변화 확인"
+          },
+          {
+            "id": "responsive_layout",
+            "name": "가로 스크롤 없음 (데스크톱·모바일)",
+            "passed": true,
+            "detail": "데스크톱 1280px · 모바일 390px 모두 화면 폭 안에 들어옴"
+          }
+        ],
+        "metrics": {
+          "title": "회식 더치페이 계산기 - 인당 정산 금액 깔끔 계산",
+          "title_len": 28,
+          "description_len": 84,
+          "buttons": 6,
+          "inputs": 4,
+          "text_len": 558,
+          "desktop": {
+            "vw": 1280,
+            "sw": 1280,
+            "offenders": []
+          },
+          "buttons_found": 6,
+          "buttons_tested": 5,
+          "buttons_changed": 4,
+          "click_errors": [],
+          "mobile": {
+            "vw": 390,
+            "sw": 390,
+            "offenders": []
+          },
+          "mobile_viewport": "390x844",
+          "overflow_offenders": []
+        },
+        "history": [
+          {
+            "attempt": 1,
+            "passed": true,
+            "score": 100,
+            "mode": "playwright",
+            "failed": []
+          }
+        ]
+      }
+    }
+  ],
   "manual_review": []
 }

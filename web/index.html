@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한솔 웹스튜디오 — AI 직원 미니 사무실 (사장실 대시보드)</title>
+  <meta name="description" content="AI 직원 4명이 탑다운 미니 사무실에서 실제로 시장조사·제작·검수·배포를 수행하는 한솔 웹스튜디오 사장실 대시보드입니다.">
+  <meta name="theme-color" content="#f4ecdf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🏢</div>
+      <div class="brand-text">
+        <h1>한솔 웹스튜디오</h1>
+        <p>AI 직원 4명이 일하는 탑다운 미니 사무실 · 사장실 대시보드</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span id="mode-pill" class="pill pill-mode">연결 중…</span>
+      <span id="key-pill" class="pill pill-key">API 키 확인 중…</span>
+      <span id="clock" class="pill pill-clock" title="한국 시간 (KST)">--:--:--</span>
+    </div>
+  </header>
+
+  <div id="error-banner" class="banner hidden" role="alert"></div>
+
+  <main class="layout">
+    <section class="col-main">
+
+      <div class="card office-card">
+        <div class="office-head">
+          <div class="office-head-left">
+            <div class="office-title-row">
+              <h2>사장실 대시보드</h2>
+              <span id="stage-badge" class="stage-badge stage-idle">대기 중</span>
+            </div>
+            <p id="run-message" class="run-message">직원들 상태를 불러오는 중…</p>
+          </div>
+          <div class="office-head-right">
+            <a id="approval-chip" class="approval-chip hidden" href="#approval-card">🔔 결재 대기 <b id="approval-chip-count">0</b>건 · 확인하기</a>
+          </div>
+        </div>
+        <div class="office-wrap" id="office-wrap">
+          <canvas id="office-canvas" aria-label="탑다운 미니 사무실: AI 직원 4명이 책상·회의실·휴게실에서 일하는 모습"></canvas>
+          <div id="badge-layer" class="badge-layer" aria-hidden="true"></div>
+        </div>
+        <div id="employee-strip" class="employee-strip"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card control-card">
+          <h3 class="card-title">🎛️ 운영 컨트롤</h3>
+          <div class="control-run">
+            <button id="run-once-btn" class="btn primary big" type="button">▶ 지금 1회 실행</button>
+            <a id="actions-link-btn" class="btn primary big hidden" target="_blank" rel="noopener">▶ GitHub Actions에서 지금 1회 실행</a>
+            <p id="run-hint" class="hint">수동 실행도 주 5회 한도에 포함됩니다. (제작→검수 최대 3회 재시도)</p>
+          </div>
+          <div class="quota-box">
+            <div class="row between"><span class="label">이번 주 생성 한도</span><span id="quota-text" class="strong">0 / 5</span></div>
+            <div id="quota-pips" class="pips"></div>
+            <div class="row between small"><span id="quota-week">이번 주</span><span id="quota-reset"></span></div>
+          </div>
+          <div class="schedule-box">
+            <div class="row between gap">
+              <div>
+                <div class="label">주 5회 자동 스케줄</div>
+                <div id="schedule-desc" class="strong">월·화·수·목·금 10:00 (KST)</div>
+              </div>
+              <button id="schedule-toggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="자동 스케줄 켜기/끄기"><span class="knob"></span></button>
+            </div>
+            <div class="row between small"><span id="schedule-state">ON</span><span id="schedule-next"></span></div>
+          </div>
+          <div class="deploy-box">
+            <div class="row between gap">
+              <div>
+                <div class="label">배포 방식</div>
+                <div id="deploy-mode-desc" class="strong">사장 승인 후 배포 (안전)</div>
+              </div>
+              <button id="auto-deploy-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="자동 배포 켜기/끄기"><span class="knob"></span></button>
+            </div>
+            <p class="hint" id="deploy-hint">기본값은 검수 통과 후 사장님이 '승인 후 배포'를 눌러야 GitHub로 배포됩니다.</p>
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <h3 class="card-title">📜 실시간 로그</h3>
+          <div id="log-list" class="log-list"></div>
+        </div>
+      </div>
+
+      <div class="card research-card" id="research-card">
+        <div class="card-head-row">
+          <h3 class="card-title">🔎 시장조사 리포트</h3>
+          <span id="research-meta" class="small muted"></span>
+        </div>
+        <div id="research-body" class="research-body"></div>
+      </div>
+    </section>
+
+    <aside class="col-side">
+      <div class="card approval-card" id="approval-card">
+        <div class="card-head-row">
+          <h3 class="card-title">📥 대표실 결재함</h3>
+          <span id="pending-count" class="count">0</span>
+        </div>
+        <div id="pending-list" class="item-list"></div>
+      </div>
+
+      <div class="card published-card">
+        <div class="card-head-row">
+          <h3 class="card-title">🌐 완성된 사이트</h3>
+          <span id="published-count" class="count">0</span>
+        </div>
+        <div id="published-list" class="item-list"></div>
+      </div>
+
+      <div class="card review-card">
+        <div class="card-head-row">
+          <h3 class="card-title">🚧 보류함 (manual_review)</h3>
+          <span id="review-count" class="count">0</span>
+        </div>
+        <div id="review-list" class="item-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-mode">상태 불러오는 중…</span> · 무료 API 멀티 라우팅(Groq + Gemini) · 하드 리미트 주 5회 생성 / 제작↔검수 최대 3회 재시도
+  </footer>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

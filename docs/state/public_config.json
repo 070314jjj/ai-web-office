@@ -1,0 +1,92 @@
+{
+  "config": {
+    "company_name": "한솔 웹스튜디오",
+    "api_key_configured": false,
+    "llm": {
+      "keys_configured": {
+        "gemini": false,
+        "groq": false
+      },
+      "any_key_configured": false,
+      "roles": {
+        "researcher": {
+          "engine": null,
+          "engine_label": "키 없음",
+          "model": null,
+          "order": [
+            "groq",
+            "gemini"
+          ]
+        },
+        "builder": {
+          "engine": null,
+          "engine_label": "키 없음",
+          "model": null,
+          "order": [
+            "gemini",
+            "groq"
+          ]
+        },
+        "qa": {
+          "engine": null,
+          "engine_label": "키 없음",
+          "model": null,
+          "order": [
+            "groq",
+            "gemini"
+          ]
+        },
+        "publisher": {
+          "engine": null,
+          "engine_label": "키 없음",
+          "model": null,
+          "order": [
+            "gemini",
+            "groq"
+          ]
+        }
+      }
+    },
+    "model": "gemini-3.8-flash",
+    "limits": {
+      "max_per_week": 5,
+      "max_retries": 3
+    },
+    "deploy": {
+      "auto_deploy": false,
+      "github_enabled": false,
+      "pages_base_url": "",
+      "repo_dir_set": false,
+      "indexnow_configured": false
+    },
+    "playwright_available": true,
+    "generated_at": "2026-12-30T11:41:15+09:00"
+  },
+  "schedule": {
+    "enabled": true,
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "days_label": "월·화·수·목·금",
+    "time": "10:00",
+    "timezone": "Asia/Seoul",
+    "grace_minutes": 10,
+    "last_slot": null,
+    "next_run_at": "2026-12-31T10:00:00+09:00",
+    "cron_utc": "0 1 * * 1-5"
+  },
+  "quota": {
+    "week": "2026-W53",
+    "used": 0,
+    "max": 5,
+    "remaining": 5,
+    "resets_at": "2027-01-04T00:00:00+09:00",
+    "timezone": "Asia/Seoul",
+    "history": []
+  },
+  "synced_at": "2026-12-30T11:41:15+09:00"
+}

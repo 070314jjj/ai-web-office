@@ -1,0 +1,102 @@
+{
+  "company_name": "한솔 웹스튜디오",
+  "schedule": {
+    "enabled": true,
+    "days": [0, 1, 2, 3, 4],
+    "time": "10:00",
+    "timezone": "Asia/Seoul",
+    "grace_minutes": 10
+  },
+  "limits": {
+    "max_per_week": 5,
+    "max_retries": 3
+  },
+  "llm": {
+    "routing": {
+      "researcher": ["groq", "gemini"],
+      "qa": ["groq", "gemini"],
+      "builder": ["gemini", "groq"],
+      "publisher": ["gemini", "groq"]
+    },
+    "groq": {
+      "model": "openai/gpt-oss-120b",
+      "fallback_models": ["openai/gpt-oss-20b"],
+      "timeout_sec": 120,
+      "max_output_tokens": 8192
+    }
+  },
+  "gemini": {
+    "model": "gemini-3.8-flash",
+    "fallback_models": ["gemini-3.6-flash", "gemini-3.5-flash-lite"],
+    "researcher_timeout_sec": 120,
+    "builder_timeout_sec": 240,
+    "builder_max_output_tokens": 32768,
+    "researcher_max_output_tokens": 8192
+  },
+  "deploy": {
+    "auto_deploy": false,
+    "github": {
+      "enabled": false,
+      "repo_dir": "",
+      "remote": "origin",
+      "branch": "main",
+      "pages_base_url": ""
+    },
+    "indexnow_key": ""
+  },
+  "researcher": {
+    "trend_geo": "KR",
+    "max_seeds_per_run": 18,
+    "seeds": [
+      "계산기",
+      "단위 변환",
+      "퍼센트 계산",
+      "할인율",
+      "평균 계산",
+      "날짜 계산",
+      "디데이",
+      "타이머",
+      "타이핑 속도",
+      "글자수 세기",
+      "비율 계산",
+      "랜덤 뽑기",
+      "환율 계산",
+      "칼로리 계산",
+      "BMI 계산",
+      "적금 이자 계산",
+      "연봉 실수령액",
+      "전기요금 계산",
+      "연비 계산",
+      "절삭 속도",
+      "용접 입열량",
+      "도면 치수",
+      "학점 계산",
+      "MMR 계산",
+      "로또 번호 생성",
+      "비밀번호 생성",
+      "QR 코드",
+      "JSON 포맷",
+      "색상 코드 변환",
+      "글자 뒤집기",
+      "초성 변환",
+      "로마 숫자",
+      "진법 변환",
+      "삼각함수 계산",
+      "여행 경비 계산",
+      "회식 더치페이",
+      "수면 시간 계산",
+      "물 섭취량"
+    ]
+  },
+  "qa": {
+    "mobile_width": 390,
+    "mobile_height": 844,
+    "desktop_width": 1280,
+    "desktop_height": 800,
+    "min_title_len": 8,
+    "max_title_len": 70,
+    "min_desc_len": 40,
+    "max_desc_len": 170,
+    "max_buttons_to_test": 5
+  }
+}

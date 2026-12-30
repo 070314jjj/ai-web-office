@@ -1,0 +1,17 @@
+# 비밀키 — 절대 커밋 금지
+.env
+.env.*
+!.env.example
+
+# config.json 은 비밀값이 없는 공개 설정이라 커밋해도 됩니다.
+# 파이썬 캐시
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 로컬 임시 파일
+*.tmp
+.DS_Store
+Thumbs.db
+state/candidates/

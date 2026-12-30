@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-12-30T11:41:15+09:00",
+  "company_name": "한솔 웹스튜디오",
+  "run": {
+    "id": null,
+    "active": false,
+    "stage": "idle",
+    "stage_label": "대기 중",
+    "trigger": null,
+    "started_at": null,
+    "finished_at": null,
+    "attempt": 0,
+    "max_retries": 3,
+    "total_attempts": 4,
+    "topic": null,
+    "slug": null,
+    "message": "아직 실행 전입니다. 직원들이 휴게실에서 대기 중이에요.",
+    "error": null
+  },
+  "employees": {
+    "researcher": {
+      "name": "민수",
+      "role": "시장조사원",
+      "short": "조사",
+      "status": "idle",
+      "short_label": "휴식 중 · 대기",
+      "message": "대기 중 — 커피 한잔 ☕",
+      "id": "researcher",
+      "updated_at": "2026-12-30T11:41:15+09:00"
+    },
+    "builder": {
+      "name": "지윤",
+      "role": "제작자",
+      "short": "제작",
+      "status": "idle",
+      "short_label": "휴식 중 · 대기",
+      "message": "대기 중 — 커피 한잔 ☕",
+      "id": "builder",
+      "updated_at": "2026-12-30T11:41:15+09:00"
+    },
+    "qa": {
+      "name": "현우",
+      "role": "검수원",
+      "short": "검수",
+      "status": "idle",
+      "short_label": "휴식 중 · 대기",
+      "message": "대기 중 — 커피 한잔 ☕",
+      "id": "qa",
+      "updated_at": "2026-12-30T11:41:15+09:00"
+    },
+    "publisher": {
+      "name": "서연",
+      "role": "배포·SEO",
+      "short": "배포",
+      "status": "idle",
+      "short_label": "휴식 중 · 대기",
+      "message": "대기 중 — 커피 한잔 ☕",
+      "id": "publisher",
+      "updated_at": "2026-12-30T11:41:15+09:00"
+    }
+  },
+  "qa": {
+    "attempts": 0,
+    "passed": null,
+    "report": null,
+    "history": []
+  },
+  "research": null,
+  "pending": [],
+  "published": [],
+  "manual_review": []
+}

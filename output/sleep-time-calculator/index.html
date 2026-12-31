@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>수면 시간 계산기 - 잠든 시각과 기상 시각 수면량 계산</title>
+  <meta name="description" content="잠든 시각과 기상 시각을 입력하면 총 수면시간과 수면 사이클(90분 주기), 목표 달성률을 자동으로 계산해 주는 간편한 수면 측정 도구입니다. 자정 넘김도 정확히 계산됩니다.">
+  <meta property="og:title" content="수면 시간 계산기 - 잠든 시각과 기상 시각 수면량 계산">
+  <meta property="og:description" content="자정을 넘겨도 정확하게 계산되는 총 수면시간과 90분 수면 사이클 분석. 나의 건강한 수면 패턴을 점검해 보세요.">
+  <meta name="theme-color" content="#4A6FA5">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #f0f4f9;
+      color: #2b3a4a;
+      line-height: 1.6;
+      padding: 24px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    header {
+      text-align: center;
+      padding: 8px 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #e1ebf7;
+      color: #3b608c;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #1e2e42;
+      margin-bottom: 6px;
+    }
+    .tagline {
+      font-size: 0.95rem;
+      color: #5d6f84;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 20px rgba(60, 90, 130, 0.07);
+      border: 1px solid #e2eaf2;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #2b3a4a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 440px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #3c4f63;
+    }
+    input[type="time"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #d3e0ed;
+      border-radius: 10px;
+      background: #fbfdff;
+      color: #1f2d3d;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="time"]:focus, select:focus {
+      border-color: #4a7ab5;
+      box-shadow: 0 0 0 3px rgba(74, 122, 181, 0.15);
+    }
+    .target-wrapper {
+      margin-bottom: 18px;
+      padding-top: 6px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: none;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      flex: 2;
+      background: #3f6ca6;
+      color: #ffffff;
+      padding: 13px;
+    }
+    .btn-primary:hover {
+      background: #345c91;
+    }
+    .btn-secondary {
+      flex: 1;
+      background: #edf3fa;
+      color: #38597e;
+      padding: 13px;
+    }
+    .btn-secondary:hover {
+      background: #dfeaf5;
+    }
+    /* 결과 카드 */
+    .result-card {
+      background: linear-gradient(145deg, #ffffff, #f7faff);
+      border-left: 5px solid #4a7ab5;
+    }
+    .total-time-box {
+      text-align: center;
+      padding: 16px 12px;
+      background: #edf5fc;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .total-label {
+      font-size: 0.88rem;
+      color: #506782;
+      margin-bottom: 4px;
+    }
+    .total-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #20416b;
+      letter-spacing: -0.5px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e2eaf2;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #4a7ab5;
+      width: 0%;
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #65778b;
+      margin-bottom: 16px;
+    }
+    .cycle-analysis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .cycle-item {
+      background: #ffffff;
+      border: 1px solid #ddecfa;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .cycle-item span {
+      display: block;
+      font-weight: 700;
+      color: #264b77;
+      font-size: 1.05rem;
+      margin-top: 2px;
+    }
+    .feedback-msg {
+      background: #fdfaf3;
+      border: 1px solid #fae8c3;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #7a5416;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 10px;
+      background: #ffffff;
+      border: 1.5px solid #d3e0ed;
+      color: #3b5c82;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .copy-btn:hover {
+      background: #f4f8fc;
+      border-color: #bad0e6;
+    }
+    /* 안내 섹션 */
+    .info-card h2 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #2b3a4a;
+      margin-bottom: 10px;
+    }
+    .info-card ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      font-size: 0.86rem;
+      color: #556679;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #8c9fb2;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      background: rgba(27, 42, 60, 0.92);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="badge">🌙 건강한 수면 습관</span>
+    <h1>수면 시간 계산기</h1>
+    <p class="tagline">잠든 시각과 일어난 시각만 선택하면 총 수면량을 정확히 알려드립니다.</p>
+  </header>
+
+  <main class="card">
+    <div class="section-title">⏱️ 시간 입력</div>
+    
+    <div class="input-grid">
+      <div class="field-group">
+        <label for="sleepTime">잠든 시각 (취침)</label>
+        <input type="time" id="sleepTime" value="22:30">
+      </div>
+      <div class="field-group">
+        <label for="wakeTime">일어난 시각 (기상)</label>
+        <input type="time" id="wakeTime" value="06:45">
+      </div>
+    </div>
+
+    <div class="field-group target-wrapper">
+      <label for="targetHours">목표 수면 시간</label>
+      <select id="targetHours">
+        <option value="6">6시간 (최소 권장)</option>
+        <option value="7">7시간</option>
+        <option value="7.5">7시간 30분 (5 사이클)</option>
+        <option value="8" selected>8시간 (이상적 표준)</option>
+        <option value="8.5">8시간 30분</option>
+        <option value="9">9시간</option>
+      </select>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="btn-primary" id="calcBtn">수면시간 계산하기</button>
+      <button type="button" class="btn-secondary" id="resetBtn">기본값 리셋</button>
+    </div>
+  </main>
+
+  <section class="card result-card" aria-live="polite">
+    <div class="section-title">📊 수면 분석 결과</div>
+    
+    <div class="total-time-box">
+      <div class="total-label">총 수면 시간</div>
+      <div class="total-value" id="resultDuration">8시간 15분</div>
+    </div>
+
+    <div class="progress-bar-bg" aria-hidden="true">
+      <div class="progress-bar-fill" id="progressBar" style="width: 100%;"></div>
+    </div>
+    
+    <div class="progress-info">
+      <span>목표 달성률: <strong id="goalRateText">103%</strong></span>
+      <span id="targetNoticeText">목표 8시간 기준</span>
+    </div>
+
+    <div class="cycle-analysis">
+      <div class="cycle-item">
+        완료된 수면 사이클
+        <span id="cycleCount">5.5 사이클</span>
+      </div>
+      <div class="cycle-item">
+        분 단위 환산
+        <span id="totalMinutesText">총 495분</span>
+      </div>
+    </div>
+
+    <div class="feedback-msg" id="feedbackText">
+      충분한 수면을 취하셨습니다! 개운한 하루를 시작해 보세요.
+    </div>
+
+    <button type="button" class="copy-btn" id="copyBtn">
+      📋 수면 결과 클립보드 복사
+    </button>
+  </section>
+
+  <article class="card info-card">
+    <h2>💡 자정 넘김 및 90분 사이클 안내</h2>
+    <ul>
+      <li>밤 11시(23:00)에 자서 다음 날 아침 7시(07:00)에 기상하더라도 날짜 변경을 자동 인식하여 정확히 계산합니다.</li>
+      <li>수면은 일반적으로 <strong>90분 주기(렘수면+비렘수면)</strong>로 순환합니다. 사이클이 끝나는 시점에 맞추어 기상하면 뇌가 각성되어 훨씬 개운함을 느낄 수 있습니다.</li>
+      <li>성인의 건강 권장 수면시간은 7시간에서 9시간 사이입니다.</li>
+    </ul>
+  </article>
+
+  <footer>
+    <p>한솔 웹스튜디오 제작 | 제작자 지윤 &copy; 2025</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">결과가 클립보드에 복사되었습니다!</div>
+
+<script>
+  const sleepTimeInput = document.getElementById('sleepTime');
+  const wakeTimeInput = document.getElementById('wakeTime');
+  const targetHoursSelect = document.getElementById('targetHours');
+  const calcBtn = document.getElementById('calcBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const copyBtn = document.getElementById('copyBtn');
+
+  const resultDuration = document.getElementById('resultDuration');
+  const progressBar = document.getElementById('progressBar');
+  const goalRateText = document.getElementById('goalRateText');
+  const targetNoticeText = document.getElementById('targetNoticeText');
+  const cycleCount = document.getElementById('cycleCount');
+  const totalMinutesText = document.getElementById('totalMinutesText');
+  const feedbackText = document.getElementById('feedbackText');
+  const toast = document.getElementById('toast');
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  function calculateSleep() {
+    const sleepVal = sleepTimeInput.value;
+    const wakeVal = wakeTimeInput.value;
+
+    if (!sleepVal || !wakeVal) {
+      showToast('잠든 시각과 기상 시각을 모두 선택해 주세요.');
+      return;
+    }
+
+    const [sHour, sMin] = sleepVal.split(':').map(Number);
+    const [wHour, wMin] = wakeVal.split(':').map(Number);
+
+    const sleepTotalMin = sHour * 60 + sMin;
+    const wakeTotalMin = wHour * 60 + wMin;
+
+    let diffMinutes = wakeTotalMin - sleepTotalMin;
+    if (diffMinutes < 0) {
+      // 자정을 넘긴 경우 (다음 날 기상)
+      diffMinutes += 24 * 60;
+    }
+
+    const hours = Math.floor(diffMinutes / 60);
+    const mins = diffMinutes % 60;
+
+    resultDuration.textContent = hours + '시간 ' + mins + '분';
+    totalMinutesText.textContent = '총 ' + diffMinutes + '분';
+
+    // 수면 사이클 (약 90분)
+    const cycles = (diffMinutes / 90).toFixed(1);
+    cycleCount.textContent = cycles + ' 사이클';
+
+    // 목표 대비 계산
+    const targetHours = parseFloat(targetHoursSelect.value);
+    const targetMinutes = targetHours * 60;
+    const percentage = Math.round((diffMinutes / targetMinutes) * 100);
+
+    const progressFill = Math.min(percentage, 100);
+    progressBar.style.width = progressFill + '%';
+
+    goalRateText.textContent = percentage + '%';
+    targetNoticeText.textContent = '목표 ' + targetHours + '시간 기준';
+
+    // 피드백 문구 작성
+    if (diffMinutes < 300) {
+      feedbackText.textContent = '⚠️ 수면 시간이 5시간 미만으로 다소 부족합니다. 피로 해소를 위해 낮잠(20분)이나 이른 취침을 권장합니다.';
+      progressBar.style.backgroundColor = '#d96b6b';
+    } else if (diffMinutes < 390) {
+      feedbackText.textContent = '조금 짧은 수면 시간입니다. 오후 집중력이 떨어질 수 있으니 카페인 섭취 타이밍에 주의하세요.';
+      progressBar.style.backgroundColor = '#e59d3e';
+    } else if (diffMinutes <= 570) {
+      feedbackText.textContent = '✨ 권장 수면 시간을 훌륭하게 충족했습니다! 활기차고 건강한 하루를 보내세요.';
+      progressBar.style.backgroundColor = '#4a7ab5';
+    } else {
+      feedbackText.textContent = '충분히 긴 휴식을 취하셨습니다. 일어난 직후 가벼운 스트레칭과 물 한 잔으로 몸을 깨워주세요.';
+      progressBar.style.backgroundColor = '#5c8a6f';
+    }
+  }
+
+  calcBtn.addEventListener('click', calculateSleep);
+  sleepTimeInput.addEventListener('change', calculateSleep);
+  wakeTimeInput.addEventListener('change', calculateSleep);
+  targetHoursSelect.addEventListener('change', calculateSleep);
+
+  resetBtn.addEventListener('click', function() {
+    sleepTimeInput.value = '22:30';
+    wakeTimeInput.value = '06:45';
+    targetHoursSelect.value = '8';
+    calculateSleep();
+    showToast('기본값으로 초기화되었습니다.');
+  });
+
+  copyBtn.addEventListener('click', function() {
+    const textToCopy = '[수면 시간 기록]\n' +
+      '취침 시각: ' + sleepTimeInput.value + '\n' +
+      '기상 시각: ' + wakeTimeInput.value + '\n' +
+      '총 수면 시간: ' + resultDuration.textContent + ' (' + totalMinutesText.textContent + ')\n' +
+      '목표 달성률: ' + goalRateText.textContent + ' (' + targetNoticeText.textContent + ')\n' +
+      '수면 주기: ' + cycleCount.textContent;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast('결과가 클립보드에 복사되었습니다!');
+      }).catch(() => {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const tempInput = document.createElement('textarea');
+    tempInput.value = text;
+    tempInput.style.position = 'fixed';
+    tempInput.style.opacity = '0';
+    document.body.appendChild(tempInput);
+    tempInput.focus();
+    tempInput.select();
+    try {
+      document.execCommand('copy');
+      showToast('결과가 클립보드에 복사되었습니다!');
+    } catch (e) {
+      showToast('복사에 실패했습니다. 직접 복사해 주세요.');
+    }
+    document.body.removeChild(tempInput);
+  }
+
+  // 초기 로드 시 1회 즉시 실행
+  calculateSleep();
+</script>
+
+</body>
+</html>

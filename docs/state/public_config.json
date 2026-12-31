@@ -60,7 +60,7 @@
       "indexnow_configured": false
     },
     "playwright_available": true,
-    "generated_at": "2026-12-30T12:15:59+09:00"
+    "generated_at": "2026-12-31T10:59:07+09:00"
   },
   "schedule": {
     "enabled": true,
@@ -76,14 +76,14 @@
     "timezone": "Asia/Seoul",
     "grace_minutes": 10,
     "last_slot": null,
-    "next_run_at": "2026-12-31T10:00:00+09:00",
+    "next_run_at": "2027-01-01T10:00:00+09:00",
     "cron_utc": "0 1 * * 1-5"
   },
   "quota": {
     "week": "2026-W53",
-    "used": 2,
+    "used": 3,
     "max": 5,
-    "remaining": 3,
+    "remaining": 2,
     "resets_at": "2027-01-04T00:00:00+09:00",
     "timezone": "Asia/Seoul",
     "history": [
@@ -96,8 +96,13 @@
         "at": "2026-12-30T12:11:52+09:00",
         "week": "2026-W53",
         "note": "맞춤형 여행 체크리스트 (travel-checklist-maker)"
+      },
+      {
+        "at": "2026-12-31T10:55:14+09:00",
+        "week": "2026-W53",
+        "note": "수면 시간 계산기 (sleep-time-calculator)"
       }
     ]
   },
-  "synced_at": "2026-12-30T12:15:59+09:00"
+  "synced_at": "2026-12-31T10:59:07+09:00"
 }

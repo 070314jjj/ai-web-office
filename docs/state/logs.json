@@ -271,5 +271,138 @@
     "who": "publisher",
     "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/output/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
     "run_id": "run-20261230-121138"
+  },
+  {
+    "ts": "2026-12-31T10:54:59+09:00",
+    "level": "info",
+    "who": "system",
+    "message": "실행 시작 — GitHub Actions · 엔진 배정: 조사 Groq(openai/gpt-oss-120b) / 제작 Gemini(gemini-3.8-flash)",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:54:59+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "심층 시장조사 시작: 수집 → 중복 제거 → 후보 기획 → 점수 평가 → 최종 선정",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:54:59+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[수집] 구글 트렌드·자동완성·씨드 카테고리에서 키워드를 수집하는 중…",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:02+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[중복 제거] 이미 만든 주제(output/·history.json)와 겹치는 키워드를 걸러내는 중…",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:03+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[후보 기획] AI가 수집 키워드로 웹툴 기획안 5~7개를 만드는 중…",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:10+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[점수 평가] AI가 후보별로 수요·경쟁도·실용성·스팸 안전성을 100점 만점으로 채점하는 중…",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:14+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[최종 선정] 1위 '수면 시간 계산기' 주제를 최종 확정하는 중…",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:14+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "리서치 리포트 저장: state/research_reports/20261231-105514-sleep-time-calculator.json (소요 15.1초)",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:14+09:00",
+    "level": "info",
+    "who": "system",
+    "message": "주간 생성 카운트 3/5 사용 (남은 2회 · 수동/CI 실행 포함)",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:14+09:00",
+    "level": "info",
+    "who": "builder",
+    "message": "제작 시작: '수면 시간 계산기' (/sleep-time-calculator/) — 시도 1/4",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:55:14+09:00",
+    "level": "info",
+    "who": "builder",
+    "message": "엔진 호출 중… (무료 엔진 자동 라우팅)",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:04+09:00",
+    "level": "success",
+    "who": "builder",
+    "message": "'수면 시간 계산기' HTML 생성 완료 (시도 1 · gemini:gemini-3.8-flash · 14,116자)",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:04+09:00",
+    "level": "info",
+    "who": "qa",
+    "message": "검수 시작 (시도 1/4) — 실제 브라우저로 콘솔 에러·버튼 동작·모바일 가로 스크롤·SEO 확인",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:07+09:00",
+    "level": "success",
+    "who": "qa",
+    "message": "검수 통과 ✅ — 점수 100점 · 시도 1회 · 모드 playwright",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:07+09:00",
+    "level": "info",
+    "who": "publisher",
+    "message": "자동 배포 모드 ON — 결재 대기 없이 바로 배포합니다",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:07+09:00",
+    "level": "success",
+    "who": "publisher",
+    "message": "output/sleep-time-calculator/ 폴더에 완성물 저장 · robots.txt · sitemap.xml 생성",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:07+09:00",
+    "level": "info",
+    "who": "publisher",
+    "message": "전체 사이트 지도(output/sitemap.xml · output/robots.txt) 갱신",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:07+09:00",
+    "level": "success",
+    "who": "publisher",
+    "message": "배포 결과: sleep-time-calculator → https://070314jjj.github.io/ai-web-office/output/sleep-time-calculator/ · 상태 ci_commit",
+    "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2026-12-31T10:59:07+09:00",
+    "level": "info",
+    "who": "publisher",
+    "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/output/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
+    "run_id": "run-20261231-105459"
   }
 ]

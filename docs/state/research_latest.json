@@ -1,89 +1,89 @@
 {
-  "id": "20261230-121152",
-  "created_at": "2026-12-30T12:11:52+09:00",
+  "id": "20261231-105514",
+  "created_at": "2026-12-31T10:55:14+09:00",
   "status": "selected",
   "geo": "KR",
   "steps": [
     {
       "key": "collect",
       "label": "수집",
-      "started_at": "2026-12-30T12:11:38+09:00",
-      "summary": "구글 트렌드 10개 · 네이버 자동완성 114개 · 구글 자동완성 158개 · 원시 후보 80개",
-      "duration_ms": 2266
+      "started_at": "2026-12-31T10:54:59+09:00",
+      "summary": "구글 트렌드 10개 · 네이버 자동완성 112개 · 구글 자동완성 159개 · 원시 후보 80개",
+      "duration_ms": 2665
     },
     {
       "key": "dedupe",
       "label": "중복 제거",
-      "started_at": "2026-12-30T12:11:40+09:00",
-      "summary": "이미 만든 주제 1개 기준으로 중복 키워드 1개 제외 → 후보 키워드 40개",
+      "started_at": "2026-12-31T10:55:02+09:00",
+      "summary": "이미 만든 주제 2개 기준으로 중복 키워드 1개 제외 → 후보 키워드 40개",
       "duration_ms": 0
     },
     {
       "key": "plan",
       "label": "후보 기획",
-      "started_at": "2026-12-30T12:11:41+09:00",
-      "summary": "기획안 6개 생성",
-      "duration_ms": 6809
+      "started_at": "2026-12-31T10:55:03+09:00",
+      "summary": "기획안 7개 생성",
+      "duration_ms": 7362
     },
     {
       "key": "score",
       "label": "점수 평가",
-      "started_at": "2026-12-30T12:11:48+09:00",
-      "summary": "6개 채점 완료 — 1위 맞춤형 여행 체크리스트 (75/100)",
-      "duration_ms": 3300
+      "started_at": "2026-12-31T10:55:10+09:00",
+      "summary": "7개 채점 완료 — 1위 수면 시간 계산기 (79/100)",
+      "duration_ms": 3543
     },
     {
       "key": "select",
       "label": "최종 선정",
-      "started_at": "2026-12-30T12:11:51+09:00",
-      "summary": "선정: 맞춤형 여행 체크리스트 (/travel-checklist-maker/) · 75점",
+      "started_at": "2026-12-31T10:55:14+09:00",
+      "summary": "선정: 수면 시간 계산기 (/sleep-time-calculator/) · 79점",
       "duration_ms": 0
     }
   ],
-  "total_duration_ms": 13884,
+  "total_duration_ms": 15079,
   "sources": {
     "google_trends": {
       "ok": true,
       "count": 10,
       "top": [
         {
-          "keyword": "홈플러스",
-          "traffic": "1000+"
+          "keyword": "굿파트너",
+          "traffic": "5000+"
         },
         {
-          "keyword": "교수신문",
-          "traffic": "500+"
-        },
-        {
-          "keyword": "엑소",
-          "traffic": "200+"
-        },
-        {
-          "keyword": "성과급",
+          "keyword": "한경",
           "traffic": "2000+"
         },
         {
-          "keyword": "국민건강보험공단",
-          "traffic": "1000+"
-        },
-        {
-          "keyword": "무기",
-          "traffic": "500+"
-        },
-        {
-          "keyword": "하이닉스 배당금",
+          "keyword": "북구",
           "traffic": "200+"
         },
         {
-          "keyword": "두나무",
+          "keyword": "happy new year",
           "traffic": "100+"
         },
         {
-          "keyword": "제주대 총학생회 장",
+          "keyword": "리그 오브 레전드 챔피언스 코리아",
+          "traffic": "2000+"
+        },
+        {
+          "keyword": "타일러 오스틴",
+          "traffic": "200+"
+        },
+        {
+          "keyword": "광주광역시",
+          "traffic": "100+"
+        },
+        {
+          "keyword": "학생",
           "traffic": "500+"
         },
         {
-          "keyword": "블레이크 스넬",
+          "keyword": "총학생회",
+          "traffic": "500+"
+        },
+        {
+          "keyword": "오정태",
           "traffic": "200+"
         }
       ]
@@ -91,12 +91,12 @@
     "naver_suggest": {
       "ok": true,
       "queries": 18,
-      "keywords": 114
+      "keywords": 112
     },
     "google_suggest": {
       "ok": true,
       "queries": 18,
-      "keywords": 158
+      "keywords": 159
     },
     "seed_categories": {
       "ok": true,
@@ -105,32 +105,25 @@
   },
   "keywords_collected": 80,
   "dedupe": {
-    "existing_topics": 1,
+    "existing_topics": 2,
     "removed_keywords": 1,
     "removed_proposals": 0,
     "remaining_keywords": 40
   },
   "keyword_pool": [
     {
-      "keyword": "국민건강보험공단",
+      "keyword": "굿파트너",
+      "sources": [
+        "google_trends"
+      ],
+      "score": 7
+    },
+    {
+      "keyword": "리그 오브 레전드 챔피언스 코리아",
       "sources": [
         "google_trends"
       ],
       "score": 6
-    },
-    {
-      "keyword": "홈플러스",
-      "sources": [
-        "google_trends"
-      ],
-      "score": 6
-    },
-    {
-      "keyword": "교수신문",
-      "sources": [
-        "google_trends"
-      ],
-      "score": 5
     },
     {
       "keyword": "글자 뒤집기",
@@ -165,7 +158,23 @@
       "score": 5
     },
     {
+      "keyword": "디데이 계산기",
+      "sources": [
+        "google",
+        "naver"
+      ],
+      "score": 5
+    },
+    {
       "keyword": "디데이 뜻",
+      "sources": [
+        "google",
+        "naver"
+      ],
+      "score": 5
+    },
+    {
+      "keyword": "디데이산타아울렛",
       "sources": [
         "google",
         "naver"
@@ -195,85 +204,152 @@
         "naver"
       ],
       "score": 5
-    },
-    {
-      "keyword": "로마 숫자 기호",
-      "sources": [
-        "google",
-        "naver"
-      ],
-      "score": 5
     }
   ],
   "proposals": [
     {
-      "title": "맞춤형 여행 체크리스트",
-      "slug": "travel-checklist-maker",
-      "category": "체크리스트",
-      "target_user": "여행 준비를 체계적으로 하고 싶은 사람",
-      "problem": "짐을 놓치거나 준비물을 빠뜨리는 경우가 많음",
-      "tagline": "여행 일정에 맞춰 체크리스트를 바로 생성",
-      "description": "여행 기간, 목적지, 활동 종류를 입력하면 필수 준비물 목록을 자동으로 구성해 주는 체크리스트 생성기입니다.",
+      "title": "수면 시간 계산기",
+      "slug": "sleep-time-calculator",
+      "category": "계산기",
+      "target_user": "충분한 수면을 관리하려는 직장인·학생",
+      "problem": "잠든 시간과 일어난 시간을 입력해 수면량을 직접 계산하기 번거롭다",
+      "tagline": "잠든 시각·일어난 시각만 입력하면 수면시간을 알려줍니다",
+      "description": "잠든 시각과 기상 시각을 선택하면 총 수면시간을 자동으로 계산해 주고, 목표 수면시간 대비 비율도 시각화해 줍니다. 새벽 0시 넘어도 정확히 처리됩니다.",
       "search_keywords": [
-        "여행 체크리스트",
-        "여행 준비물 리스트",
-        "여행 짐 체크",
-        "맞춤 여행 체크리스트",
-        "여행 준비물 자동 생성"
+        "수면 시간 계산",
+        "잠자는 시간 계산",
+        "수면시간 체크",
+        "sleep time calculator",
+        "수면시간 측정"
       ],
       "features": [
-        "여행 일수 입력",
-        "목적지 종류 선택",
-        "활동 카테고리 선택",
-        "자동 항목 추가",
-        "체크박스 토글 및 리스트 저장(로컬)"
+        "잠든 시각과 기상 시각 선택",
+        "총 수면시간 자동 계산 (시간·분)",
+        "수면 목표 대비 비율 표시",
+        "결과 복사",
+        "새벽 0시 넘어도 자동 처리"
       ],
-      "design_notes": "여행 분위기의 파스텔 색상과 카드형 리스트",
+      "design_notes": "편안한 파스텔 블루 배경에 시계 아이콘과 슬라이더형 입력",
       "sample_inputs": [
-        "여행 기간: 5일",
-        "목적지: 제주도",
-        "주요 활동: 해변, 등산"
+        "22:30",
+        "06:45"
       ],
       "scores": {
         "demand": 20,
-        "competition": 15,
-        "utility": 22,
-        "spam_safety": 18,
-        "total": 75
+        "competition": 20,
+        "utility": 20,
+        "spam_safety": 19,
+        "total": 79
       },
-      "strengths": "여행 준비 검색량이 꾸준히 존재하고, 맞춤형 체크리스트는 재방문 및 공유 가능성이 높아 광고에 유리함.",
-      "risks": "시즌에 따라 트래픽 변동이 크고, 항목 관리 로직이 다소 복잡할 수 있음.",
+      "strengths": "수면 관리에 대한 꾸준한 관심으로 일일 방문이 기대되고, 시각화·목표 대비 비율 제공이 차별화 포인트이며 광고 배치에 유리함.",
+      "risks": "시간대 처리 로직이 복잡해 초기 개발 시 오류 위험이 있으며, 건강 관련 콘텐츠이므로 정확성 검증 필요.",
       "reject_reason": "",
       "selected": true
     },
     {
-      "title": "맞춤 물 섭취량 계산기",
-      "slug": "personal-water-intake",
+      "title": "여행 경비 계산기",
+      "slug": "travel-budget-calculator",
       "category": "계산기",
-      "target_user": "건강을 챙기는 직장인 및 학생",
-      "problem": "하루 권장 물량을 손쉽게 계산하기 어려움",
-      "tagline": "나에게 딱 맞는 물 마시기 목표를 바로 알려줘",
-      "description": "체중, 활동량, 날씨 정보를 입력하면 권장 하루 물 섭취량을 ml 단위로 자동 계산해 주는 간편 도구입니다.",
+      "target_user": "가족·친구와 여행 계획 중인 사람",
+      "problem": "여행 경비를 항목별로 일일이 더하기 번거롭다",
+      "tagline": "항목·인원·일수를 입력하면 전체 경비를 자동 합산",
+      "description": "교통·숙박·식비·기타 등 여행에 필요한 각 항목의 일일 비용을 입력하고, 인원·여행 일수를 설정하면 총 예산을 자동으로 계산해 줍니다. 그래프로 시각화해 한눈에 파악할 수 있어요.",
       "search_keywords": [
-        "물 섭취량 계산",
-        "하루 물 마시기량",
-        "맞춤 수분 권장량",
-        "수분 섭취 계산기",
-        "체중 별 물 섭취"
+        "여행 경비 계산",
+        "travel budget calculator",
+        "여행 비용 추산",
+        "여행 예산 플래너",
+        "여행 비용 계산기"
       ],
       "features": [
-        "체중 입력",
-        "활동 수준 선택",
-        "날씨 온도 입력",
-        "권장 섭취량 실시간 표시",
-        "결과 복사 버튼"
+        "교통·숙박·식비·기타 항목별 일일 비용 입력",
+        "인원·일수 설정",
+        "총 경비 자동 계산 및 그래프",
+        "결과 복사·CSV 다운로드",
+        "리셋 버튼"
       ],
-      "design_notes": "깨끗한 파란색 배경에 큰 입력 필드와 한눈에 보이는 결과 카드",
+      "design_notes": "밝은 파스텔 색상의 카드 레이아웃, 항목별 입력 필드와 합계 표시",
       "sample_inputs": [
-        "체중: 68kg",
-        "활동 수준: 보통",
-        "오늘 온도: 23°C"
+        "교통: 50000",
+        "숙박: 80000",
+        "식비: 30000",
+        "인원: 4"
       ],
+      "scores": {
+        "demand": 21,
+        "competition": 16,
+        "utility": 22,
+        "spam_safety": 18,
+        "total": 77
+      },
+      "strengths": "여행 시즌마다 급증하는 검색 수요와 예산 관리 필요성으로 높은 트래픽 기대, 그래프 시각화가 차별화 포인트.",
+      "risks": "계절성 트래픽으로 연중 방문이 불균형할 수 있으며, 기존 여행 플래너와 기능 겹침.",
+      "reject_reason": "전체 점수가 높지만 수면 계산기보다 약간 낮음.",
+      "selected": false
+    },
+    {
+      "title": "맞춤 물 섭취량 계산기",
+      "slug": "water-intake-calculator",
+      "category": "계산기",
+      "target_user": "건강 관리에 관심 있는 성인",
+      "problem": "몸무게·활동량에 맞는 물 섭취량을 찾기 힘들다",
+      "tagline": "몸무게·운동량으로 하루 물 섭취량을 바로 계산",
+      "description": "체중(kg)과 일일 활동 수준을 입력하면 개인 맞춤형 물 섭취 권장량(L)을 제시합니다. 그래프로 시각화하고, L·ml 단위 전환도 지원합니다.",
+      "search_keywords": [
+        "물 섭취량 계산",
+        "하루 물 마시기",
+        "water intake calculator",
+        "수분 섭취량",
+        "물 마시는 양"
+      ],
+      "features": [
+        "몸무게와 활동 수준 선택",
+        "추천 물 섭취량(L) 자동 제시",
+        "간단 그래프 시각화",
+        "복사 및 알림 설정(HTML5 알림) 기능",
+        "단위 L·ml 전환"
+      ],
+      "design_notes": "깨끗한 흰 배경에 물방울 아이콘, 슬라이더 입력",
+      "sample_inputs": [
+        "70",
+        "보통"
+      ],
+      "scores": {
+        "demand": 18,
+        "competition": 18,
+        "utility": 18,
+        "spam_safety": 18,
+        "total": 72
+      },
+      "strengths": "건강·다이어트 트렌드와 연계돼 꾸준한 검색 수요가 있고, 그래프 시각화·알림 기능으로 재방문 유도 가능.",
+      "risks": "유사한 물 섭취 계산기가 다수 존재해 차별화가 필요하고, 광고 수익은 건강 카테고리 제한에 의해 변동 가능.",
+      "reject_reason": "수요와 유틸리티는 높지만 경쟁점수가 낮아 최고점에 미치지 못함.",
+      "selected": false
+    },
+    {
+      "title": "타이핑 속도 측정기",
+      "slug": "typing-speed-test",
+      "category": "생활 유틸리티",
+      "target_user": "키보드 타자 속도 향상에 관심 있는 사람",
+      "problem": "실시간으로 타이핑 속도를 측정하고 기록할 도구가 필요",
+      "tagline": "텍스트를 입력해 WPM을 즉시 확인",
+      "description": "표준 문장을 제공하거나 무작위 텍스트를 선택해 입력하면 초 단위 타이머가 작동하고, WPM·정확도가 실시간으로 표시됩니다. 결과는 복사·다운로드가 가능합니다.",
+      "search_keywords": [
+        "타이핑 속도 측정",
+        "typing speed test",
+        "WPM 테스트",
+        "키보드 속도 체크",
+        "타자 연습"
+      ],
+      "features": [
+        "표준 문장 제공·무작위 텍스트 선택",
+        "입력 시작부터 초 단위 타이머",
+        "WPM·정확도 실시간 표시",
+        "결과 복사 및 다운로드",
+        "다시 시작 버튼"
+      ],
+      "design_notes": "모노스페이스 폰트와 다크·라이트 토글, 중앙 텍스트 박스 배치",
+      "sample_inputs": [],
       "scores": {
         "demand": 22,
         "competition": 12,
@@ -281,168 +357,130 @@
         "spam_safety": 18,
         "total": 72
       },
-      "strengths": "건강·수분 관리에 관심 있는 사용자가 일상적으로 방문 가능, 간단한 UI와 복사 기능으로 광고 수익에 적합함.",
-      "risks": "앱·웹 기반 수분 계산기가 많아 차별화가 어려우며, 온도 API 연동이 없을 경우 정확도에 한계가 있음.",
-      "reject_reason": "다른 후보에 비해 경쟁이 높고 총점이 낮음",
+      "strengths": "타이핑 연습 수요가 꾸준하고, 결과 다운로드·재시작 기능이 재방문을 유도함. 광고 배치에 적합한 UI.",
+      "risks": "전문 타이핑 사이트와 직접 경쟁하게 되어 차별화 요소가 부족하고, SEO 경쟁이 치열함.",
+      "reject_reason": "높은 수요와 유틸리티에도 불구하고 경쟁 점수가 낮아 전체 점수가 낮음.",
       "selected": false
     },
     {
-      "title": "디데이 카운트다운 타이머",
-      "slug": "d-day-countdown",
-      "category": "일정·D-day",
-      "target_user": "시험, 결혼식 등 중요한 날짜를 눈에 띄게 관리하고 싶은 사람",
-      "problem": "남은 일수를 매일 확인하기 번거롭다",
-      "tagline": "중요 일정까지 남은 일수를 실시간으로 표시",
-      "description": "목표 날짜를 설정하면 남은 일수·시간·분을 실시간으로 보여 주고, 브라우저 탭에 남은 일수를 표시해 주는 D‑Day 도구입니다.",
+      "title": "삼각함수 계산기",
+      "slug": "trig-function-calculator",
+      "category": "계산기",
+      "target_user": "수학 과제·공부하는 학생·엔지니어",
+      "problem": "삼각함수 값을 손으로 계산하거나 여러 사이트를 찾아볼 필요가 있다",
+      "tagline": "각도·라디안을 입력해 사인·코사인·탄젠트 즉시 출력",
+      "description": "도(degree) 또는 라디안 단위를 선택해 입력하면 sin, cos, tan, cot, sec, csc 등 6가지 기본 삼각함수와 역함수 값을 한눈에 보여줍니다. 결과 복사도 지원합니다.",
       "search_keywords": [
-        "디데이 계산",
-        "D‑Day 카운트다운",
-        "남은 일수 계산기",
-        "중요 일정 카운트다운",
-        "디데이 타이머"
+        "삼각함수 계산",
+        "sin cos tan 계산기",
+        "trig calculator",
+        "각도 삼각함수",
+        "라디안 변환"
       ],
       "features": [
-        "목표 날짜 선택",
-        "실시간 남은 시간 표시",
-        "브라우저 탭 타이틀 업데이트",
-        "알림 설정(알림창)",
-        "리셋 버튼"
+        "도·라디안 선택 입력",
+        "sin, cos, tan, cot, sec, csc 결과 표시",
+        "각도 변환 버튼",
+        "결과 복사",
+        "역함수 arcsin 등 제공"
       ],
-      "design_notes": "대형 디지털 숫자와 어두운 배경, 눈에 잘 띄는 빨간색 강조",
+      "design_notes": "수학적인 느낌의 회색 배경, 입력칸 위에 각도 단위 토글",
       "sample_inputs": [
-        "목표 날짜: 2027-03-01"
+        "45",
+        "degree"
       ],
       "scores": {
-        "demand": 18,
-        "competition": 10,
-        "utility": 16,
-        "spam_safety": 17,
-        "total": 61
-      },
-      "strengths": "중요 일정 관리에 직관적인 UI 제공, 브라우저 탭에 남은 일수 표시 등 차별화 포인트 존재.",
-      "risks": "동일 위젯이 많아 차별화 어려움, 이벤트가 지나면 방문 유지가 어려움.",
-      "reject_reason": "총점이 낮고 차별화가 제한적임",
-      "selected": false
-    },
-    {
-      "title": "실시간 타이핑 속도 테스트",
-      "slug": "typing-speed-tester",
-      "category": "생활 유틸리티",
-      "target_user": "타자 연습을 하고 싶은 학생 및 직장인",
-      "problem": "자신의 타핑 속도를 정확히 측정하기 어려움",
-      "tagline": "문장을 입력하고 초당 타자수를 바로 확인",
-      "description": "무작위 문장을 30초 동안 타이핑하면 CPM(분당 문자)과 WPM(분당 단어)을 계산해 주는 간단한 타이핑 속도 측정 도구입니다.",
-      "search_keywords": [
-        "타이핑 속도 측정",
-        "타자 연습 테스트",
-        "WPM 계산기",
-        "타자 속도 체크",
-        "타이핑 테스트"
-      ],
-      "features": [
-        "30초 타이머 시작",
-        "무작위 문장 제공",
-        "실시간 입력 카운트",
-        "결과 CPM·WPM 표시",
-        "다시 시작 버튼"
-      ],
-      "design_notes": "흰 배경에 검은 텍스트, 큰 타이핑 영역과 진행 바",
-      "sample_inputs": [],
-      "scores": {
-        "demand": 17,
-        "competition": 9,
-        "utility": 18,
-        "spam_safety": 17,
-        "total": 61
-      },
-      "strengths": "사용자 참여형으로 재방문을 유도할 수 있고, 게임화 요소로 광고 수익을 기대할 수 있음.",
-      "risks": "유사한 타이핑 테스트 사이트가 많아 경쟁이 치열하고, 지속적인 콘텐츠 업데이트가 필요함.",
-      "reject_reason": "경쟁이 심하고 총점이 낮음",
-      "selected": false
-    },
-    {
-      "title": "초성만 추출 변환기",
-      "slug": "initial-consonant-extractor",
-      "category": "기타",
-      "target_user": "한글 텍스트의 초성만 필요한 사람",
-      "problem": "문장에서 초성만 빠르게 추출할 방법이 없어 번거롭다",
-      "tagline": "입력한 문장의 초성만 즉시 보여줍니다",
-      "description": "한글 문자열을 입력하면 각 글자의 초성만 뽑아 새로운 문자열로 변환해 주는 간단한 웹 도구입니다.",
-      "search_keywords": [
-        "초성 변환",
-        "한글 초성 추출",
-        "초성만 보기",
-        "한글 초성 변환기",
-        "초성 출력"
-      ],
-      "features": [
-        "텍스트 입력",
-        "실시간 초성 추출",
-        "복사 버튼",
-        "공백 유지 옵션",
-        "입력 오류 안내"
-      ],
-      "design_notes": "미니멀한 회색 배경과 큰 폰트, 결과 창 강조",
-      "sample_inputs": [
-        "안녕하세요",
-        "한솔 웹스튜디오"
-      ],
-      "scores": {
-        "demand": 13,
+        "demand": 16,
         "competition": 14,
-        "utility": 13,
-        "spam_safety": 16,
-        "total": 56
+        "utility": 16,
+        "spam_safety": 18,
+        "total": 64
       },
-      "strengths": "한글 초성 추출이라는 특수 기능으로 틈새 수요 확보, 구현이 간단해 빠른 배포 가능.",
-      "risks": "대상 사용자가 매우 제한적이며 재방문 가능성이 낮아 광고 수익에 한계가 있음.",
-      "reject_reason": "수요와 재방문성이 낮아 총점이 가장 낮음",
+      "strengths": "수학·공학 전공 학생에게 직접적인 도움이 되며, 단일 페이지로 구현이 용이함.",
+      "risks": "검색량이 제한적이고, 이미 많은 대학·공학 사이트에서 제공하는 비슷한 도구와 겹침.",
+      "reject_reason": "수요와 경쟁 점수가 중간 수준이라 상위 후보에 밀림.",
+      "selected": false
+    },
+    {
+      "title": "문자 뒤집기 변환기",
+      "slug": "text-reverse",
+      "category": "변환기",
+      "target_user": "문장을 뒤집어 재미로 쓰는 일반 사용자",
+      "problem": "문자를 손쉽게 뒤집을 방법이 없어 번거롭다",
+      "tagline": "한 번에 문자열을 뒤집어 줍니다",
+      "description": "입력한 텍스트를 실시간으로 거꾸로 보여주는 간단한 변환 도구입니다. 복사 버튼으로 바로 결과를 사용할 수 있어 SNS나 메모에 바로 활용 가능해요.",
+      "search_keywords": [
+        "문자 뒤집기",
+        "텍스트 리버스",
+        "문자열 뒤집기",
+        "글자 뒤집기",
+        "텍스트 거꾸로"
+      ],
+      "features": [
+        "입력란에 텍스트를 입력하면 즉시 뒤집힌 결과 표시",
+        "복사 버튼으로 결과 복사",
+        "다중 라인 지원",
+        "공백 유지 옵션"
+      ],
+      "design_notes": "심플한 다크 톤 배경에 입력·출력 박스가 좌우로 배치",
+      "sample_inputs": [
+        "Hello World"
+      ],
+      "scores": {
+        "demand": 15,
+        "competition": 18,
+        "utility": 12,
+        "spam_safety": 18,
+        "total": 63
+      },
+      "strengths": "즉시 결과 제공과 복사 기능으로 SNS·메모 활용이 쉬워 가벼운 트래픽을 끌어올 수 있음.",
+      "risks": "검색 수요가 제한적이며, 동일 기능을 제공하는 사이트가 다수 있어 차별화가 어려움. 재방문율·광고수익 기대 낮음.",
+      "reject_reason": "수요·유틸리티 모두 평균 이하이며 경쟁이 높아 전체 점수가 낮음.",
       "selected": false
     },
     {
       "title": "로마 숫자 변환기",
       "slug": "roman-numeral-converter",
       "category": "변환기",
-      "target_user": "역사·수학에 관심 있는 학생 및 일반인",
-      "problem": "아라비아 숫자를 로마 숫자로 바꾸는 방법을 몰라 번거로움",
-      "tagline": "숫자를 입력하면 바로 로마 숫자로 변환",
-      "description": "아라비아 숫자를 입력하면 자동으로 로마 숫자로 바꾸고, 반대로 로마 숫자 입력 시 아라비아 숫자로 변환해 주는 양방향 변환 도구입니다.",
+      "target_user": "역사·수학에 관심 있는 학생·일반인",
+      "problem": "아라비아 숫자를 로마 숫자로 바꾸는 방법을 몰라 번거롭다",
+      "tagline": "아라비아 ↔ 로마 숫자를 바로 변환",
+      "description": "아라비아 숫자와 로마 숫자 사이를 즉시 변환해 주는 도구입니다. 1~3999 범위 자동 제한과 오류 안내로 초보자도 안심하고 사용할 수 있어요.",
       "search_keywords": [
         "로마 숫자 변환",
-        "아라비아 로마 변환기",
-        "숫자 로마 변환",
+        "아라비아 로마 변환",
         "로마 숫자 계산기",
-        "로마 표기법 변환"
+        "roman numeral converter",
+        "로마 숫자표"
       ],
       "features": [
         "아라비아 → 로마 변환",
         "로마 → 아라비아 변환",
-        "입력 실시간 변환",
-        "복사 버튼",
-        "입력 오류 안내"
+        "범위 1~3999 자동 제한",
+        "복사 버튼 제공",
+        "입력 오류 실시간 경고"
       ],
-      "design_notes": "고전적인 금색 강조색과 깔끔한 타이포그래피",
+      "design_notes": "고전적인 서체와 금색 포인트로 로마 느낌 강조",
       "sample_inputs": [
-        "2023",
-        "MMXXIII"
+        "2023"
       ],
       "scores": {
-        "demand": 15,
-        "competition": 8,
-        "utility": 12,
-        "spam_safety": 15,
-        "total": 50
+        "demand": 12,
+        "competition": 15,
+        "utility": 14,
+        "spam_safety": 18,
+        "total": 59
       },
-      "strengths": "구현이 매우 쉬워 빠르게 배포 가능, 교육용·역사 관련 검색에 일정량 유입 가능.",
-      "risks": "동일 기능 사이트가 풍부해 차별화가 거의 없으며, 재방문율과 광고 수익 기대치가 낮음.",
-      "reject_reason": "수요와 차별성이 낮고 경쟁이 강함",
+      "strengths": "역변환과 오류 안내를 제공해 교육용으로 활용 가능하고, 구현이 단순함.",
+      "risks": "검색량이 제한적이고, 이미 포화된 로마 숫자 변환 사이트가 많아 차별화가 힘듦. 광고 수익 잠재력 낮음.",
+      "reject_reason": "낮은 수요와 높은 경쟁으로 전체 점수가 가장 낮음.",
       "selected": false
     }
   ],
-  "winner_slug": "travel-checklist-maker",
-  "winner_title": "맞춤형 여행 체크리스트",
-  "winner_score": 75,
-  "selection_reason": "Travel‑checklist maker scores highest (75) due to solid search demand for travel preparation, moderate competition allowing differentiation, high repeat‑use utility, and safe, functional content.",
+  "winner_slug": "sleep-time-calculator",
+  "winner_title": "수면 시간 계산기",
+  "winner_score": 79,
+  "selection_reason": "수면 시간 계산기는 높은 검색 수요와 낮은 경쟁, 일일 재방문 가능성 및 시각화 기능으로 높은 유틸리티를 제공한다. 스팸 안전성도 양호해 총점 79점으로 가장 높은 평가를 받았다.",
   "models": {
     "plan": "groq:openai/gpt-oss-120b",
     "score": "groq:openai/gpt-oss-120b"

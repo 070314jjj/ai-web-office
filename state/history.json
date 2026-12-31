@@ -26,5 +26,19 @@
     "status": "passed",
     "run_id": "run-20261230-121138",
     "at": "2026-12-30T12:15:59+09:00"
+  },
+  {
+    "slug": "sleep-time-calculator",
+    "title": "수면 시간 계산기",
+    "keywords": [
+      "수면 시간 계산",
+      "잠자는 시간 계산",
+      "수면시간 체크",
+      "sleep time calculator",
+      "수면시간 측정"
+    ],
+    "status": "passed",
+    "run_id": "run-20261231-105459",
+    "at": "2026-12-31T10:59:07+09:00"
   }
 ]

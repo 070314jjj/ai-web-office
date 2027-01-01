@@ -404,5 +404,75 @@
     "who": "publisher",
     "message": "Search Console 안내: https://070314jjj.github.io/ai-web-office/output/sitemap.xml 을 Sitemaps에 제출하세요 (1회).",
     "run_id": "run-20261231-105459"
+  },
+  {
+    "ts": "2027-01-01T10:59:55+09:00",
+    "level": "info",
+    "who": "system",
+    "message": "실행 시작 — GitHub Actions · 엔진 배정: 조사 Groq(openai/gpt-oss-120b) / 제작 Gemini(gemini-3.8-flash)",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T10:59:56+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "심층 시장조사 시작: 수집 → 중복 제거 → 후보 기획 → 점수 평가 → 최종 선정",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T10:59:56+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[수집] 구글 트렌드·자동완성·씨드 카테고리에서 키워드를 수집하는 중…",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T10:59:59+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[중복 제거] 이미 만든 주제(output/·history.json)와 겹치는 키워드를 걸러내는 중…",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T10:59:59+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[후보 기획] AI가 수집 키워드로 웹툴 기획안 5~7개를 만드는 중…",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T11:00:08+09:00",
+    "level": "info",
+    "who": "researcher",
+    "message": "[점수 평가] AI가 후보별로 수요·경쟁도·실용성·스팸 안전성을 100점 만점으로 채점하는 중…",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T11:00:08+09:00",
+    "level": "warn",
+    "who": "researcher",
+    "message": "Groq 호출 실패 → 다음 무료 엔진으로 자동 폴백 (Groq 무료 호출 한도 초과 (HTTP 429))",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T11:00:13+09:00",
+    "level": "warn",
+    "who": "researcher",
+    "message": "Gemini 호출 실패 → 다음 무료 엔진으로 자동 폴백 (Gemini 서버가 잠시 응답하지 않습니다. (HTTP 503) {   \"error\": {     \"code\": 503,     \"message\": \"This m)",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T11:00:13+09:00",
+    "level": "error",
+    "who": "researcher",
+    "message": "[시장조사 오류] 사용 가능한 무료 AI 엔진이 모두 실패했습니다. 키(GEMINI_API_KEY / GROQ_API_KEY)와 무료 한도를 확인하세요. Groq/openai/gpt-oss-120b: Groq 무료 호출 한도 초과 (HTTP 429) | Gemini/gemini-3.8-flash: Gemini 서버가 잠시 응답하지 않습니다. (HTTP 503) {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes i…",
+    "run_id": "run-20270101-105955"
+  },
+  {
+    "ts": "2027-01-01T11:00:13+09:00",
+    "level": "error",
+    "who": "system",
+    "message": "pipeline.llm.LLMError: 사용 가능한 무료 AI 엔진이 모두 실패했습니다. 키(GEMINI_API_KEY / GROQ_API_KEY)와 무료 한도를 확인하세요. Groq/openai/gpt-oss-120b: Groq 무료 호출 한도 초과 (HTTP 429) | Gemini/gemini-3.8-flash: Gemini 서버가 잠시 응답하지 않습니다. (HTTP 503) {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing",
+    "run_id": "run-20270101-105955"
   }
 ]
